@@ -193,3 +193,5 @@ sketch
 .agents/
 
 skills-lock.json
+
+.tmp/

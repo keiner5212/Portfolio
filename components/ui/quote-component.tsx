@@ -26,7 +26,7 @@ export function QuoteCard({ text, author }: QuoteProps) {
 						transition={{ duration: 0.4 }}
 						className="text-lg md:text-xl font-heading italic text-pretty leading-relaxed text-foreground"
 					>
-						“{text}”
+						"{text}"
 					</motion.p>
 				</AnimatePresence>
 				<motion.footer

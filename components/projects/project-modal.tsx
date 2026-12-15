@@ -23,8 +23,6 @@ interface ProjectModalProps {
 	onImageClick: (image: string) => void;
 }
 
-const PLACEHOLDER = "/placeholder-image.jpg";
-
 export function ProjectModal({
 	project,
 	open,
@@ -82,20 +80,30 @@ export function ProjectModal({
 
 				<div className="flex flex-col sm:flex-row gap-2 mt-3 sm:mt-4">
 					{project?.github[0] && (
-						<Button
-							variant="outline"
-							asChild
-							className="w-full sm:w-auto h-10 sm:h-9 rounded-lg"
-						>
-							<a
-								href={project.github[0]}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="flex items-center justify-center text-sm"
+						project.github[0].includes("priv") ? (
+							<Button
+								variant="outline"
+								disabled
+								className="w-full sm:w-auto h-10 sm:h-9 rounded-lg"
 							>
-								<GithubIcon className="mr-2 size-4" /> {viewGithub}
-							</a>
-						</Button>
+								<GithubIcon className="mr-2 size-4" /> (Private)
+							</Button>
+						) : (
+							<Button
+								variant="outline"
+								asChild
+								className="w-full sm:w-auto h-10 sm:h-9 rounded-lg"
+							>
+								<a
+									href={project.github[0]}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="flex items-center justify-center text-sm"
+								>
+									<GithubIcon className="mr-2 size-4" /> {viewGithub}
+								</a>
+							</Button>
+						)
 					)}
 					{project?.website && (
 						<Button

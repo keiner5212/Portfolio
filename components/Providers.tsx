@@ -3,6 +3,7 @@
 import { MotionConfig } from "framer-motion";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { DEFAULT_THEME } from "@/lib/constants";
 import { SkipLink } from "@/components/ui/skip-link";
 import { NoiseOverlay } from "@/components/ui/noise-overlay";
@@ -18,7 +19,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 			<MotionConfig reducedMotion="user">
 				<SkipLink />
 				<NoiseOverlay />
-				{children}
+				<TooltipProvider delayDuration={150}>{children}</TooltipProvider>
 				<Toaster />
 			</MotionConfig>
 		</ThemeProvider>

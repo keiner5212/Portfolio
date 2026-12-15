@@ -1,7 +1,6 @@
 "use client";
 
 import {
-	TooltipProvider,
 	Tooltip,
 	TooltipTrigger,
 	TooltipContent,
@@ -87,13 +86,11 @@ const SocialLinks = () => {
 	};
 
 	return (
-		<TooltipProvider delayDuration={150}>
-			<div className="flex items-center gap-1">
-				<SocialAnchor href={links.github} icon={GithubIcon} label="GitHub" />
-				<SocialAnchor href={links.linkedin} icon={Linkedin} label="LinkedIn" />
-				<SocialCopyButton icon={Mail} onCopy={copyEmail} />
-			</div>
-		</TooltipProvider>
+		<div className="flex items-center gap-1">
+			<SocialAnchor href={links.github} icon={GithubIcon} label="GitHub" />
+			<SocialAnchor href={links.linkedin} icon={Linkedin} label="LinkedIn" />
+			<SocialCopyButton icon={Mail} onCopy={copyEmail} />
+		</div>
 	);
 };
 

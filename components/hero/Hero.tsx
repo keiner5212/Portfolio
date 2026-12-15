@@ -69,7 +69,7 @@ const Hero = ({ t }: { t: HeroTranslation }) => {
 						className="relative mb-6 md:mb-0 shrink-0"
 					>
 						<Image
-							src="/profile.jpeg"
+							src="/profile.webp"
 							alt="Keiner José Alvarado"
 							width={100}
 							height={100}

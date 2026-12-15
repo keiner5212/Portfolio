@@ -10,7 +10,7 @@ import { ImageViewerDialog } from "@/components/ui/image-viewer";
 import { ProjectCard } from "./projects/project-card";
 import { ProjectModal } from "./projects/project-modal";
 import { FinalCard } from "./projects/final-card";
-import { DUR, EASE, fadeUp, sectionReveal, staggerContainer } from "@/lib/motion";
+import { sectionReveal, staggerContainer } from "@/lib/motion";
 import type { Project, ProjectsTranslation } from "@/lib/i18n";
 
 const INITIAL_VISIBLE = 3;
@@ -81,7 +81,8 @@ const Projects = ({ t }: { t: ProjectsTranslation }) => {
 								viewGithub={t.viewGithub}
 								viewWebsite={t.viewWebsite}
 								viewMore={t.viewMore}
-								isTeamText={t.isTeamText}
+								roles={t.roles}
+								roleHints={t.roleHints}
 								onOpenModal={openModal}
 							/>
 						))}

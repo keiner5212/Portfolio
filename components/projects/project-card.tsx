@@ -2,10 +2,15 @@
 
 import { motion } from "framer-motion";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { ProjectGallery } from "./project-gallery";
 import { ProjectLinks } from "./project-links";
 import { TechChips } from "./tech-chips";
-import type { Project } from "@/lib/i18n";
+import type { Project, ProjectRoles } from "@/lib/i18n";
 import { DUR, EASE, fadeUp } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +20,8 @@ interface ProjectCardProps {
 	viewGithub: string;
 	viewWebsite: string;
 	viewMore: string;
-	isTeamText: string;
+	roles: ProjectRoles;
+	roleHints: ProjectRoles;
 	onOpenModal: (project: Project) => void;
 }
 
@@ -25,10 +31,11 @@ export function ProjectCard({
 	viewGithub,
 	viewWebsite,
 	viewMore,
-	isTeamText,
+	roles,
+	roleHints,
 	onOpenModal,
 }: ProjectCardProps) {
-	const isTeam = !!project.isTeam;
+	const role = project.role ?? "personal";
 	return (
 		<motion.div
 			variants={fadeUp}
@@ -46,16 +53,26 @@ export function ProjectCard({
 				/>
 
 				<div className="absolute top-2 right-2 sm:top-3 sm:right-3 z-20">
-					<span
-						className={cn(
-							"rounded-full px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-xs font-medium uppercase tracking-wider shadow-md backdrop-blur",
-							isTeam
-								? "bg-violet/15 text-violet border border-violet/20"
-								: "bg-cyan/15 text-cyan border border-cyan/20",
-						)}
-					>
-						{isTeam ? isTeamText : "Personal"}
-					</span>
+					<Tooltip>
+						<TooltipTrigger asChild>
+							<button
+								type="button"
+								className={cn(
+									"rounded-full px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-xs font-medium uppercase tracking-wider shadow-md backdrop-blur transition-colors cursor-help",
+									role === "lead"
+										? "bg-violet/15 text-violet border border-violet/20 hover:bg-violet/25"
+										: role === "developer"
+											? "bg-amber/15 text-amber border border-amber/20 hover:bg-amber/25"
+											: "bg-cyan/15 text-cyan border border-cyan/20 hover:bg-cyan/25",
+								)}
+							>
+								{roles[role]}
+							</button>
+						</TooltipTrigger>
+						<TooltipContent side="left" className="max-w-[16rem]">
+							{roleHints[role]}
+						</TooltipContent>
+					</Tooltip>
 				</div>
 
 				<CardHeader className="px-4 sm:px-6 pt-4 pb-3">

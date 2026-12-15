@@ -77,18 +77,23 @@ export function ProjectLinks({
 					variants={BUTTON_VARIANTS}
 					className="w-full sm:flex-1"
 				>
-					<Button
-						variant="outline"
-						size="sm"
-						asChild
-						className="w-full min-h-[44px] text-xs sm:text-sm rounded-lg hover:border-primary/50 hover:text-primary transition-colors"
-					>
-						{github[0]?.includes("priv") ? (
-							<span className="cursor-not-allowed inline-flex items-center">
-								<GithubIcon className="mr-1.5 sm:mr-2 size-4" />
-								(Private)
-							</span>
-						) : (
+					{github[0]?.includes("priv") ? (
+						<Button
+							variant="outline"
+							size="sm"
+							disabled
+							className="w-full min-h-[44px] text-xs sm:text-sm rounded-lg"
+						>
+							<GithubIcon className="mr-1.5 sm:mr-2 size-4" />
+							(Private)
+						</Button>
+					) : (
+						<Button
+							variant="outline"
+							size="sm"
+							asChild
+							className="w-full min-h-[44px] text-xs sm:text-sm rounded-lg hover:border-primary/50 hover:text-primary transition-colors"
+						>
 							<a
 								href={github[0]}
 								target="_blank"
@@ -98,8 +103,8 @@ export function ProjectLinks({
 								<GithubIcon className="mr-1.5 sm:mr-2 size-4" />
 								{viewGithub}
 							</a>
-						)}
-					</Button>
+						</Button>
+					)}
 				</motion.div>
 			)}
 			{website && (

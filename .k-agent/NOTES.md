@@ -1,0 +1,3 @@
+- Private repos in `lib/translations.ts` use the literal `private` inside the project `github` array; the card and the project modal both render a disabled (Private) button for those.
+- The contact section has no backend: it shows one random phrase from `data/phrases.json` (lazy-loaded chunk), with the mailto link and the social links next to it.
+- Project roles live in `lib/translations.ts` as `role: "developer" | "lead"`; the card badge reads the label and its tooltip explains the involvement.

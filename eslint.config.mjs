@@ -10,6 +10,7 @@ export default [
 		ignores: [
 			"node_modules/**",
 			".next/**",
+			".tmp/**",
 			"dist/**",
 			"build/**",
 			"out/**",
@@ -47,13 +48,14 @@ export default [
 		},
 		rules: {
 			"react/jsx-uses-react": "off",
+			"react/jsx-uses-vars": "error",
 			"react/react-in-jsx-scope": "off",
 			"react/prop-types": "off",
 			"react/no-unescaped-entities": "off",
 			"react-hooks/rules-of-hooks": "error",
 			"react-hooks/exhaustive-deps": "warn",
 			"jsx-a11y/anchor-is-valid": "off",
-			"no-unused-vars": "warn",
+			"no-unused-vars": "off",
 			"no-undef": "off",
 			"@typescript-eslint/no-unused-vars": [
 				"warn",

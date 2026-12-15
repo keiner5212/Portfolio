@@ -1,0 +1,782 @@
+[
+    {
+        "author": "Cervantes",
+        "en": "He who reads much and travels much sees much and knows much.",
+        "es": "El que lee mucho y anda mucho, ve mucho y sabe mucho."
+    },
+    {
+        "author": "Cervantes",
+        "en": "There is no path to happiness. Happiness is the path.",
+        "es": "No hay camino para la felicidad. La felicidad es el camino."
+    },
+    {
+        "author": "Cervantes",
+        "en": "From the saying to the doing there is a long stretch.",
+        "es": "Del dicho al hecho hay mucho trecho."
+    },
+    {
+        "author": "Cervantes",
+        "en": "He who embraces too much holds too little.",
+        "es": "Quien mucho abarca, poco aprieta."
+    },
+    {
+        "author": "Marco Aurelio",
+        "en": "You have power over your mind, not over outside events. Realize this and you will find strength.",
+        "es": "Tienes poder sobre tu mente, no sobre los hechos externos. Recalca esto y hallarás fuerza."
+    },
+    {
+        "author": "Marco Aurelio",
+        "en": "The happiness of your life depends on the quality of your thoughts.",
+        "es": "La felicidad de tu vida depende de la calidad de tus pensamientos."
+    },
+    {
+        "author": "Marco Aurelio",
+        "en": "Do not waste time arguing what a good person should be. Be one.",
+        "es": "No pierdas el tiempo discutiendo cómo debería ser un buen hombre. Sé uno."
+    },
+    {
+        "author": "Epicteto",
+        "en": "It is not what happens to you, but how you react to it, that matters.",
+        "es": "No es lo que te pasa, sino cómo reaccionas a lo que te pasa, lo que importa."
+    },
+    {
+        "author": "Epicteto",
+        "en": "First say to yourself what you would be, and then do what you have to do.",
+        "es": "Primero decide quién quieres ser, y después haz lo que tienes que hacer."
+    },
+    {
+        "author": "Epicteto",
+        "en": "No one is free who is not master of themselves.",
+        "es": "Nadie es libre si no es dueño de sí mismo."
+    },
+    {
+        "author": "Séneca",
+        "en": "It is not that we have a short time to live, but that we waste much of it.",
+        "es": "No es que tenemos poco tiempo para vivir, es que desperdiciamos mucho."
+    },
+    {
+        "author": "Séneca",
+        "en": "We suffer more often in imagination than in reality.",
+        "es": "Sufrimos más a menudo en la imaginación que en la realidad."
+    },
+    {
+        "author": "Séneca",
+        "en": "The man who is brave is free.",
+        "es": "El que es valiente es libre."
+    },
+    {
+        "author": "Laozi",
+        "en": "A journey of a thousand miles begins with a single step.",
+        "es": "Un viaje de mil leguas comienza con un solo paso."
+    },
+    {
+        "author": "Laozi",
+        "en": "He who knows others is wise; he who knows himself is enlightened.",
+        "es": "Quien conoce a los demás es sabio; quien se conoce a sí mismo está iluminado."
+    },
+    {
+        "author": "Confucio",
+        "en": "It does not matter how slowly you go as long as you do not stop.",
+        "es": "No importa lo lento que avanzas mientras no te detengas."
+    },
+    {
+        "author": "Confucio",
+        "en": "The man who moves a mountain begins by carrying away small stones.",
+        "es": "El que mueve una montaña empieza quitando piedras pequeñas."
+    },
+    {
+        "author": "Confucio",
+        "en": "Our greatest glory is not in never falling, but in rising every time we fall.",
+        "es": "Nuestra mayor gloria no está en no caer, sino en levantarnos cada vez que caemos."
+    },
+    {
+        "author": "Sun Tzu",
+        "en": "If you know the enemy and know yourself, you need not fear the result of a hundred battles.",
+        "es": "Si conoces al enemigo y te conoces a ti mismo, no tienes que temer el resultado de cien batallas."
+    },
+    {
+        "author": "Sun Tzu",
+        "en": "The greatest victory is the one that requires no battle.",
+        "es": "La mayor victoria es la que no necesita batalla."
+    },
+    {
+        "author": "Sun Tzu",
+        "en": "It is not the man who has too little, but the man who craves more, who is poor.",
+        "es": "No es pobre el que tiene poco, sino el que desea más."
+    },
+    {
+        "author": "Aristóteles",
+        "en": "We are what we repeatedly do. Excellence, then, is not an act, but a habit.",
+        "es": "Somos lo que hacemos repetidamente. La excelencia, entonces, no es un acto, es un hábito."
+    },
+    {
+        "author": "Aristóteles",
+        "en": "The roots of education are bitter, but the fruit is sweet.",
+        "es": "Las raíces de la educación son amargas, pero el fruto es dulce."
+    },
+    {
+        "author": "Platón",
+        "en": "The beginning is the most important part of the work.",
+        "es": "El principio es la parte más importante de la obra."
+    },
+    {
+        "author": "Sócrates",
+        "en": "The unexamined life is not worth living.",
+        "es": "Una vida sin examinarse no merece vivirse."
+    },
+    {
+        "author": "Sócrates",
+        "en": "I know that I know nothing.",
+        "es": "Sé que no sé nada."
+    },
+    {
+        "author": "Heráclito",
+        "en": "You cannot step into the same river twice.",
+        "es": "No puedes entrar dos veces en el mismo río."
+    },
+    {
+        "author": "Heráclito",
+        "en": "Character is destiny.",
+        "es": "El carácter es el destino."
+    },
+    {
+        "author": "Protágoras",
+        "en": "Man is the measure of all things.",
+        "es": "El hombre es la medida de todas las cosas."
+    },
+    {
+        "author": "Homero",
+        "en": "Even his griefs are a joy long after to one who remembers all that he wrought and endured.",
+        "es": "Hasta sus penas son un gozo después, para quien recuerda todo lo que hizo y sufrió."
+    },
+    {
+        "author": "Virgilio",
+        "en": "Each man is the architect of his own fortune.",
+        "es": "Cada uno es el arquitecto de su propia fortuna."
+    },
+    {
+        "author": "Horacio",
+        "en": "Dare to be wise.",
+        "es": "Atrévete a ser sabio."
+    },
+    {
+        "author": "Ovidio",
+        "en": "Seize the day.",
+        "es": "Carpe diem, carpe noctem."
+    },
+    {
+        "author": "Shakespeare",
+        "en": "This above all: to thine own self be true.",
+        "es": "Ante todo: sé fiel a ti mismo."
+    },
+    {
+        "author": "Shakespeare",
+        "en": "There is nothing either good or bad, but thinking makes it so.",
+        "es": "No hay nada bueno ni malo, es el pensar lo que lo hace."
+    },
+    {
+        "author": "Shakespeare",
+        "en": "The fault, dear Brutus, is not in our stars, but in ourselves.",
+        "es": "El error, dear Brutus, no está en nuestras estrellas, sino en nosotros mismos."
+    },
+    {
+        "author": "Shakespeare",
+        "en": "Our doubts are traitors, and make us lose the good we oft might win by failing to act.",
+        "es": "Nuestras dudas son traidoras y nos hacen perder el bien que a menudo podríamos ganar si actuamos."
+    },
+    {
+        "author": "Shakespeare",
+        "en": "There are more things in heaven and earth, Horatio, than are dreamt of in your philosophy.",
+        "es": "Hay más cosas en el cielo y en la tierra, Horacio, que las que sueña tu filosofía."
+    },
+    {
+        "author": "Shakespeare",
+        "en": "Give every man thy ear, but few thy voice.",
+        "es": "Presta oreja a todos, pero la voz solo a pocos."
+    },
+    {
+        "author": "Shakespeare",
+        "en": "The better part of valour is discretion.",
+        "es": "La mejor parte del valor es la prudencia."
+    },
+    {
+        "author": "Shakespeare",
+        "en": "Cowards die many times before their deaths. The valiant never taste of death but once.",
+        "es": "Los cobardes mueren muchas veces antes de morir. El valiente no prueba la muerte más que una vez."
+    },
+    {
+        "author": "Shakespeare",
+        "en": "Brevity is the soul of wit.",
+        "es": "La brevedad es el alma del ingenio."
+    },
+    {
+        "author": "Shakespeare",
+        "en": "Better a witty fool than a foolish wit.",
+        "es": "Mejor un necio ingenioso que un ingenioso necio."
+    },
+    {
+        "author": "Shakespeare",
+        "en": "Though she be but little, she is fierce.",
+        "es": "Aunque sea pequeña, es feroz."
+    },
+    {
+        "author": "Molière",
+        "en": "All the misfortune of men comes from not knowing how to stay quietly in a room.",
+        "es": "Toda la desgracia de los hombres viene de no saber quedarse en reposo en una habitación."
+    },
+    {
+        "author": "Voltaire",
+        "en": "We must cultivate our garden.",
+        "es": "Hay que cultivar nuestro jardín."
+    },
+    {
+        "author": "Voltaire",
+        "en": "I disapprove of what you say, but I will defend to the death your right to say it.",
+        "es": "Desapruebo lo que dices, pero defenderé hasta la muerte tu derecho a decirlo."
+    },
+    {
+        "author": "Voltaire",
+        "en": "Being right is not enough, you must also be right on time.",
+        "es": "Tener razón no basta, además hay que tenerla a tiempo."
+    },
+    {
+        "author": "Montaigne",
+        "en": "My life has been full of terrible misfortunes, most of which never happened.",
+        "es": "Mi vida ha estado llena de desgracias tercibles, la mayoría nunca ocurrieron."
+    },
+    {
+        "author": "Montaigne",
+        "en": "The greatest thing in the world is to know how to belong to oneself.",
+        "es": "Lo más grande del mundo es saber cómo pertenecerse a uno mismo."
+    },
+    {
+        "author": "Rabelais",
+        "en": "Laughter is the shortest distance between two people.",
+        "es": "La risa es la distancia más corta entre dos personas."
+    },
+    {
+        "author": "Rousseau",
+        "en": "The man who has lived the most is not the one who has counted the most years, but the one who has most felt life.",
+        "es": "El que más ha vivido no es el que más años ha contado, sino el que más ha sentido la vida."
+    },
+    {
+        "author": "Goethe",
+        "en": "Art is the highest form of hope.",
+        "es": "El arte es la forma más alta de la esperanza."
+    },
+    {
+        "author": "Goethe",
+        "en": "Anyone who has no art in him has no life.",
+        "es": "El que no lleva arte dentro no lleva vida."
+    },
+    {
+        "author": "Diderot",
+        "en": "The more we are able to think, the less we are afraid of what we do not know.",
+        "es": "Cuanto más capaces de pensar, menos tememos lo que no conocemos."
+    },
+    {
+        "author": "Victor Hugo",
+        "en": "Even the darkest night will end and the sun will rise.",
+        "es": "Aun la noche más oscura termina y el sol sale."
+    },
+    {
+        "author": "Victor Hugo",
+        "en": "He who opens a school door closes a prison.",
+        "es": "El que abre una puerta de escuela cierra una prisión."
+    },
+    {
+        "author": "George Eliot",
+        "en": "It is never too late to be what you might have been.",
+        "es": "Nunca es tarde para ser lo que podrías haber sido."
+    },
+    {
+        "author": "Stendhal",
+        "en": "Never think of what you have been, think of what you are becoming.",
+        "es": "No pienses en lo que has sido, piensa en lo que te estás convirtiendo."
+    },
+    {
+        "author": "Proust",
+        "en": "The real voyage of discovery consists not in seeking new landscapes, but in having new eyes.",
+        "es": "El verdadero viaje de descubrimiento no consiste en buscar nuevos paisajes, sino en tener ojos nuevos."
+    },
+    {
+        "author": "Proust",
+        "en": "We are all, in the end, creatures of our habits.",
+        "es": "Al fin y al cabo, todos somos criaturas de nuestras costumbres."
+    },
+    {
+        "author": "Camus",
+        "en": "In the depth of winter, I finally learned that within me there lay an invincible summer.",
+        "es": "En lo profundo del invierno aprendí por fin que dentro de mí había un verano invencible."
+    },
+    {
+        "author": "Camus",
+        "en": "One must imagine Sisyphus happy.",
+        "es": "Hay que imaginarse a Sísifo feliz."
+    },
+    {
+        "author": "Saint-Exupéry",
+        "en": "A goal without a plan is just a wish.",
+        "es": "Un objetivo sin plan es solo un deseo."
+    },
+    {
+        "author": "Saint-Exupéry",
+        "en": "It is only with the heart that one can see rightly; what is essential is invisible to the eye.",
+        "es": "Solo con el corazón se ve bien; lo esencial es invisible a los ojos."
+    },
+    {
+        "author": "Jules Renard",
+        "en": "If you want to be happy, be.",
+        "es": "Si quieres ser feliz, sé feliz."
+    },
+    {
+        "author": "Jules Verne",
+        "en": "The man who does not read has no advantage over the man who cannot read.",
+        "es": "El que no lee no tiene ventaja sobre el que no puede leer."
+    },
+    {
+        "author": "Tolstói",
+        "en": "The strongest of all warriors are these two: time and patience.",
+        "es": "Los dos guerreros más fuertes son el tiempo y la paciencia."
+    },
+    {
+        "author": "Tolstói",
+        "en": "Everyone thinks of changing the world, but no one thinks of changing himself.",
+        "es": "Todos piensan en cambiar el mundo, nadie piensa en cambiarse a sí mismo."
+    },
+    {
+        "author": "Tolstói",
+        "en": "We can know only that we know nothing. And that is the highest degree of human wisdom.",
+        "es": "Solo podemos saber que no sabemos nada. Y ese es el grado más alto de la sabiduría humana."
+    },
+    {
+        "author": "Chejov",
+        "en": "A writer must be as objective as a chemist.",
+        "es": "Un escritor debe ser tan objetivo como un químico."
+    },
+    {
+        "author": "Dostoievski",
+        "en": "Above all, do not lie to yourself. The man who lies to himself and listens to his own lie comes to a point where he cannot tell the truth from within him.",
+        "es": "Sobre todo, no te mientas a ti mismo. El que se miente y escucha su propia mentira llega a un punto donde ya no distingue la verdad de su interior."
+    },
+    {
+        "author": "Dostoievski",
+        "en": "Man is a mystery. It needs to be unravelled, and if you spend your whole life unravelling it, do not say that you have wasted your time.",
+        "es": "El hombre es un misterio. Hay que deshacerlo, y si dedicas toda tu vida a deshacerlo, no digas que perdiste el tiempo."
+    },
+    {
+        "author": "Hemingway",
+        "en": "A man can be destroyed but not defeated.",
+        "es": "Un hombre puede ser destruido, pero no derrotado."
+    },
+    {
+        "author": "Hemingway",
+        "en": "There is no greater agony than bearing an untold story inside you.",
+        "es": "No hay mayor agonía que llevar dentro una historia sin contar."
+    },
+    {
+        "author": "Dickens",
+        "en": "Take nothing on its looks; take everything on evidence. There is no better rule.",
+        "es": "No tomes nada por su apariencia; tómalo todo por pruebas. No hay mejor regla."
+    },
+    {
+        "author": "Dickens",
+        "en": "Never be mean in anything, never be false, never be cruel.",
+        "es": "Nunca seas mezquino en nada, nunca seas falso, nunca seas cruel."
+    },
+    {
+        "author": "Jane Austen",
+        "en": "There is no enjoyment like reading.",
+        "es": "No hay placer como leer."
+    },
+    {
+        "author": "Jane Austen",
+        "en": "Angry people are not always wise.",
+        "es": "La gente enfadada no siempre es sabia."
+    },
+    {
+        "author": "Charlotte Brontë",
+        "en": "I am no bird, and no net ensnares me. I am a free human being with an independent will.",
+        "es": "No soy un ave, y ninguna red me atrapa. Soy un ser humano libre con voluntad propia."
+    },
+    {
+        "author": "Mary Shelley",
+        "en": "Nothing is so painful to the human mind as a great and sudden change.",
+        "es": "Nada duele tanto a la mente humana como un cambio grande y repentino."
+    },
+    {
+        "author": "Oscar Wilde",
+        "en": "Be yourself; everyone else is already taken.",
+        "es": "Sé tú mismo; todos los demás ya están ocupados."
+    },
+    {
+        "author": "Oscar Wilde",
+        "en": "Experience is merely the name we give to our mistakes.",
+        "es": "La experiencia es solo el nombre que le damos a nuestros errores."
+    },
+    {
+        "author": "Oscar Wilde",
+        "en": "To live is the rarest thing in the world. Most people exist, that is all.",
+        "es": "Vivir es lo más raro del mundo. La mayoría solo existe, eso es todo."
+    },
+    {
+        "author": "Oscar Wilde",
+        "en": "The books the world calls immoral are the ones that show the world its own shame.",
+        "es": "Los libros que el mundo llama inmorales son los que le muestran su propia vergüenza."
+    },
+    {
+        "author": "Oscar Wilde",
+        "en": "Anyone can be mad for a moment. To be mad is a habit.",
+        "es": "Cualquiera puede estar loco un momento. Estar loco es un hábito."
+    },
+    {
+        "author": "Mark Twain",
+        "en": "The secret of getting ahead is getting started.",
+        "es": "El secreto para salir adelante es empezar."
+    },
+    {
+        "author": "Mark Twain",
+        "en": "Courage is resistance to fear, mastery of fear, not the absence of fear.",
+        "es": "El valor es resistencia al miedo, dominio del miedo, no la ausencia de miedo."
+    },
+    {
+        "author": "Mark Twain",
+        "en": "Always tell the truth, unless of course you are an exceptionally good liar.",
+        "es": "Dime siempre la verdad, salvo que seas un mentiroso excepcional."
+    },
+    {
+        "author": "Lewis Carroll",
+        "en": "If you do not know where you are going, any road will get you there.",
+        "es": "Si no sabes a dónde vas, cualquier camino te lleva."
+    },
+    {
+        "author": "Lewis Carroll",
+        "en": "Why, sometimes I have believed as many as six impossible things before breakfast.",
+        "es": "A veces he creído hasta seis cosas imposibles antes del desayuno."
+    },
+    {
+        "author": "Emerson",
+        "en": "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.",
+        "es": "Ser tú mismo en un mundo que constantemente intenta convertirte en otra cosa es la mayor conquista."
+    },
+    {
+        "author": "Emerson",
+        "en": "Nothing great was ever achieved without enthusiasm.",
+        "es": "Nada grande se ha logrado nunca sin entusiasmo."
+    },
+    {
+        "author": "Emerson",
+        "en": "A foolish consistency is the hobgoblin of little minds.",
+        "es": "Una consistencia tonta es el duende de las mentes pequeñas."
+    },
+    {
+        "author": "Thoreau",
+        "en": "It is not enough to be busy. So are the ants. The question is what we are busy about.",
+        "es": "No basta con estar ocupado. También lo están las hormigas. La pregunta es en qué estamos ocupados."
+    },
+    {
+        "author": "Thoreau",
+        "en": "Go confidently in the direction of your dreams.",
+        "es": "Avanza con confianza en la dirección de tus sueños."
+    },
+    {
+        "author": "Whitman",
+        "en": "Keep your face always toward the sunshine and the shadows will fall behind you.",
+        "es": "Mantén la cara siempre hacia el sol y las sombras quedarán detrás."
+    },
+    {
+        "author": "Dickinson",
+        "en": "Hope is the thing with feathers that perches in the soul.",
+        "es": "La esperanza es esa cosa con plumas que se posa en el alma."
+    },
+    {
+        "author": "Chesterton",
+        "en": "The riddles of God are more satisfying than the solutions of man.",
+        "es": "Los enigmas de Dios satisfacen más que las soluciones de los hombres."
+    },
+    {
+        "author": "Chesterton",
+        "en": "A dead thing can go with the stream, but only a living thing can go against it.",
+        "es": "Lo muerto puede ir con la corriente, pero solo lo vivo puede ir contra ella."
+    },
+    {
+        "author": "Shaw",
+        "en": "The reasonable man adapts himself to the world. The unreasonable one persists in trying to adapt the world to himself.",
+        "es": "El hombre razonable se adapta al mundo. El irrazonable insiste en adaptar el mundo a sí mismo."
+    },
+    {
+        "author": "Shaw",
+        "en": "Life is no brief candle to me. It is a sort of splendid torch which I have got a moment to spend.",
+        "es": "La vida no es para mí una breve vela. Es una especie de antorcha espléndida que tengo un momento para gastar."
+    },
+    {
+        "author": "Hesse",
+        "en": "The bird fights its way out of the egg. The egg is the world. Whoever is born from an egg must break the world.",
+        "es": "El ave se abre camino a golpes del huevo. El huevo es el mundo. Quien nace de un huevo debe romper el mundo."
+    },
+    {
+        "author": "Nietzsche",
+        "en": "He who has a why to live can bear almost any how.",
+        "es": "Quien tiene un para qué vivir puede soportar casi cualquier cómo."
+    },
+    {
+        "author": "Nietzsche",
+        "en": "That which does not kill me makes me stronger.",
+        "es": "Lo que no me mata me hace más fuerte."
+    },
+    {
+        "author": "Schopenhauer",
+        "en": "Wealth is not having much money, it is having little desire.",
+        "es": "Riqueza no es tener mucho dinero, es tener pocas ganas."
+    },
+    {
+        "author": "Jung",
+        "en": "Until you make the unconscious conscious, it will direct your life and you will call it fate.",
+        "es": "Hasta que no haces consciente lo inconsciente, dirigirá tu vida y lo llamarás destino."
+    },
+    {
+        "author": "Freud",
+        "en": "Sometimes a cigar is just a cigar.",
+        "es": "A veces un puro es solo un puro."
+    },
+    {
+        "author": "Benjamin Franklin",
+        "en": "Well done is better than well said.",
+        "es": "Hecho bien es mejor que bien dicho."
+    },
+    {
+        "author": "Benjamin Franklin",
+        "en": "Tell me and I forget. Teach me and I remember. Involve me and I learn.",
+        "es": "Dime y lo olvido. Enséñame y lo recuerdo. Involúcame y lo aprendo."
+    },
+    {
+        "author": "Thomas Edison",
+        "en": "Our greatest weakness lies in giving up.",
+        "es": "Nuestra mayor debilidad está en rendirnos."
+    },
+    {
+        "author": "Thomas Edison",
+        "en": "Genius is one percent inspiration and ninety-nine percent perspiration.",
+        "es": "El genio es un uno por ciento de inspiración y un noventa y nueve por ciento de sudor."
+    },
+    {
+        "author": "Einstein",
+        "en": "Life is like riding a bicycle. To keep your balance you must keep moving.",
+        "es": "La vida es como andar en bicicleta. Para mantener el equilibrio hay que seguir pedaleando."
+    },
+    {
+        "author": "Einstein",
+        "en": "Imagination is more important than knowledge.",
+        "es": "La imaginación es más importante que el conocimiento."
+    },
+    {
+        "author": "Einstein",
+        "en": "A person who never made a mistake never tried anything new.",
+        "es": "Quien nunca ha cometido un error nunca ha intentado nada nuevo."
+    },
+    {
+        "author": "Feynman",
+        "en": "The first principle is that you must not fool yourself, and you are the easiest person to fool.",
+        "es": "El primer principio es que no debes engañarte a ti mismo, y tú eres la persona más fácil de engañar."
+    },
+    {
+        "author": "Feynman",
+        "en": "What I cannot create, I do not understand.",
+        "es": "Lo que no puedo crear, no lo entiendo."
+    },
+    {
+        "author": "Marie Curie",
+        "en": "Nothing in life is to be feared, it is only to be understood. Now is the time to understand more so that we may fear less.",
+        "es": "Nada en la vida hay que temer, solo que entender. Ahora es el momento de entender más para temer menos."
+    },
+    {
+        "author": "Isaac Newton",
+        "en": "If I have seen further it is by standing on the shoulders of giants.",
+        "es": "Si he visto más lejos es porque me he apoyado en los hombros de los gigantes."
+    },
+    {
+        "author": "Galileo Galilei",
+        "en": "Measure what is measurable, and make measurable what is not measurable.",
+        "es": "Mide lo que es medible y haz medible lo que no lo es."
+    },
+    {
+        "author": "Arquímedes",
+        "en": "Give me a place to stand and I shall move the world.",
+        "es": "Dame un punto de apoyo y moveré el mundo."
+    },
+    {
+        "author": "Leonardo da Vinci",
+        "en": "Simplicity is the ultimate sophistication.",
+        "es": "La simplicidad es la sofisticación final."
+    },
+    {
+        "author": "Miguel Ángel",
+        "en": "Every block of stone has a statue inside it, and it is the task of the sculptor to discover it.",
+        "es": "Cada bloque de piedra tiene una estatua dentro, y descubrirla es tarea del escultor."
+    },
+    {
+        "author": "Winston Churchill",
+        "en": "Success is not final, failure is not fatal. It is the courage to continue that counts.",
+        "es": "El éxito no es definitivo, el fracaso no es fatal. Lo que cuenta es el valor de continuar."
+    },
+    {
+        "author": "Winston Churchill",
+        "en": "We make a living by what we get, but we make a life by what we give.",
+        "es": "Nos ganamos el sustento con lo que recibimos, pero nos ganamos la vida con lo que damos."
+    },
+    {
+        "author": "Gandhi",
+        "en": "Be the change you wish to see in the world.",
+        "es": "Sé el cambio que quieres ver en el mundo."
+    },
+    {
+        "author": "Gandhi",
+        "en": "Live as if you were to die tomorrow. Learn as if you were to live forever.",
+        "es": "Vive como si tuvieras que morir mañana. Aprende como si tuvieras que vivir siempre."
+    },
+    {
+        "author": "Jack London",
+        "en": "I would rather be ashes than dust.",
+        "es": "Prefiero ser ceniza que polvo."
+    },
+    {
+        "author": "Lincoln",
+        "en": "The best way to predict the future is to create it.",
+        "es": "La mejor forma de predecir el futuro es crearlo."
+    },
+    {
+        "author": "Lincoln",
+        "en": "I am not bound to win, but I am bound to be true.",
+        "es": "No estoy obligado a ganar, pero sí a ser verdad."
+    },
+    {
+        "author": "Washington",
+        "en": "Happiness and moral duty are inseparably connected.",
+        "es": "La felicidad y el deber moral están indisolublemente unidos."
+    },
+    {
+        "author": "Henry Ford",
+        "en": "Whether you think you can or you think you cannot, you are right.",
+        "es": "Si crees que puedes o si crees que no puedes, tienes razón."
+    },
+    {
+        "author": "Disraeli",
+        "en": "Energy and persistence conquer all things.",
+        "es": "La energía y la constancia vencen a todas las cosas."
+    },
+    {
+        "author": "Alexander Pope",
+        "en": "To err is human, to forgive is divine.",
+        "es": "Errar es humano, perdonar es divino."
+    },
+    {
+        "author": "Alexander Pope",
+        "en": "Hope springs eternal in the human breast.",
+        "es": "La esperanza brota eterna en el pecho humano."
+    },
+    {
+        "author": "Samuel Johnson",
+        "en": "When a man is tired of London, he is tired of life, for there is in London all that life can afford.",
+        "es": "Cuando un hombre se cansa de Londres, se cansa de la vida, porque en Londres está todo lo que la vida puede dar."
+    },
+    {
+        "author": "Flaubert",
+        "en": "Madame Bovary is me.",
+        "es": "Madame Bovary, c'est moi."
+    },
+    {
+        "author": "Borges",
+        "en": "I have always imagined that paradise will be a kind of library.",
+        "es": "Siempre he imaginado que el paraíso será una especie de biblioteca."
+    },
+    {
+        "author": "Borges",
+        "en": "Time is the substance I am made of. Time is a river that carries me along, but I am the river.",
+        "es": "El tiempo es la sustancia de la que estoy hecho. El tiempo es un río que me lleva, pero yo soy el río."
+    },
+    {
+        "author": "Borges",
+        "en": "Every writer creates his own precursors.",
+        "es": "Cada escritor crea a sus precursores."
+    },
+    {
+        "author": "Antonio Machado",
+        "en": "Traveler, there is no path. The path is made by walking.",
+        "es": "Caminante, no hay camino, se hace camino al andar."
+    },
+    {
+        "author": "Sor Juana Inés de la Cruz",
+        "en": "Foolish men who accuse a woman without reason, without seeing that you are the cause of the very thing you blame.",
+        "es": "Hombres necios que acusáis a la mujer sin razón, sin ver que sois la ocasión de lo mismo que culpéis."
+    },
+    {
+        "author": "Gabriel García Márquez",
+        "en": "Many years later, as he faced the firing squad, Colonel Aureliano Buendía was to remember that distant afternoon when his father took him to discover ice.",
+        "es": "Muchos años después, frente al pelotón de fusilamiento, el coronel Aureliano Buendía había de recordar aquella tarde lejana en que su padre lo llevó a conocer el hielo."
+    },
+    {
+        "author": "Paulo Coelho",
+        "en": "When you want something, all the universe conspires in helping you to achieve it.",
+        "es": "Cuando quieres algo, todo el universo conspira para ayudarte a conseguirlo."
+    },
+    {
+        "author": "Rumi",
+        "en": "The wound is the place where the light enters you.",
+        "es": "La herida es el lugar por donde entra la luz."
+    },
+    {
+        "author": "Rumi",
+        "en": "What you seek is seeking you.",
+        "es": "Lo que buscas te está buscando a ti."
+    },
+    {
+        "author": "Tagore",
+        "en": "Where the mind is without fear and the head is held high, where knowledge is free.",
+        "es": "Donde la mente está sin miedo y la cabeza se mantiene alta, donde el conocimiento es libre."
+    },
+    {
+        "author": "Tagore",
+        "en": "You cannot connect the dots looking forward. You can only connect them looking backwards.",
+        "es": "No puedes conectar los puntos mirando hacia adelante. Solo puedes conectarlos mirando hacia atrás."
+    },
+    {
+        "author": "Buda",
+        "en": "Better than a thousand hollow words is one meaningful word.",
+        "es": "Mejor que mil palabras vacías es una palabra con sentido."
+    },
+    {
+        "author": "Proverbio japonés",
+        "en": "Fall seven times, stand up eight.",
+        "es": "Caete siete veces, levántate ocho."
+    },
+    {
+        "author": "Proverbio chino",
+        "en": "The best time to plant a tree was twenty years ago. The second best time is now.",
+        "es": "El mejor momento para plantar un árbol fue hace veinte años. El segundo mejor momento es ahora."
+    },
+    {
+        "author": "Proverbio tongano",
+        "en": "Little by little, a little becomes a lot.",
+        "es": "Poco a poco, un poco se vuelve mucho."
+    },
+    {
+        "author": "Tim Cahill",
+        "en": "A journey is best measured in friends, not in miles.",
+        "es": "Un viaje se mide mejor en amigos que en millas."
+    },
+    {
+        "author": "Proverbio",
+        "en": "The best view comes after the hardest climb.",
+        "es": "La mejor vista llega tras la subida más dura."
+    },
+    {
+        "author": "Proverbio",
+        "en": "He who digs a pit for others will fall into it himself.",
+        "es": "Quien cava un hoyo para otros cae en él."
+    },
+    {
+        "author": "Heráclito",
+        "en": "Nature loves to hide.",
+        "es": "La naturaleza ama esconderse."
+    }
+]
