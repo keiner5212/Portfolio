@@ -1,7 +1,9 @@
 import { FIELD } from "./constants";
 import {
+    BOUNCE,
     HEAT_BASE,
     HEAT_STRESS,
+    WRAP,
     FieldNode,
     LinkList,
     ParticlePool,
@@ -50,6 +52,7 @@ export function createField(width: number, height: number, mobile: boolean): Fie
         node.twinkleRate = rand(FIELD.twinkleRateMin, FIELD.twinkleRateMax);
         node.twinklePhase = rand(0, Math.PI * 2);
         node.baseAlpha = rand(FIELD.baseAlphaMin, FIELD.baseAlphaMax);
+        node.kind = Math.random() < 0.5 ? BOUNCE : WRAP;
         nodes.push(node);
     }
 
@@ -152,25 +155,45 @@ export function stepField(state: FieldState, dt: number, pointer: PointerState):
                 FIELD.twinkleDepth +
                 FIELD.twinkleDepth * Math.sin(time * node.twinkleRate + node.twinklePhase));
 
-        // Nodes bounce off the edges instead of teleporting, so none of them
-        // ever fades out in the middle of the field
-        if (node.x < node.r) {
-            node.x = node.r;
-            node.theta = Math.PI - node.theta;
+        // A node that leaves through an edge either bounces off it or, for half
+        // of them, reappears at the opposite edge still heading out, so the
+        // field flows instead of blinking; a corner always sends it back in a
+        // random direction
+        const outX = node.x < -node.r || node.x > width + node.r;
+        const outY = node.y < -node.r || node.y > height + node.r;
+        if (outX && outY) {
+            node.x = clamp(node.x, node.r, width - node.r);
+            node.y = clamp(node.y, node.r, height - node.r);
+            node.theta = rand(0, Math.PI * 2);
             node.scaleV -= 0.9;
-        } else if (node.x > width - node.r) {
-            node.x = width - node.r;
-            node.theta = Math.PI - node.theta;
-            node.scaleV -= 0.9;
-        }
-        if (node.y < node.r) {
-            node.y = node.r;
-            node.theta = -node.theta;
-            node.scaleV -= 0.9;
-        } else if (node.y > height - node.r) {
-            node.y = height - node.r;
-            node.theta = -node.theta;
-            node.scaleV -= 0.9;
+        } else if (node.kind === BOUNCE) {
+            if (node.x < node.r) {
+                node.x = node.r;
+                node.theta = Math.PI - node.theta;
+                node.scaleV -= 0.9;
+            } else if (node.x > width - node.r) {
+                node.x = width - node.r;
+                node.theta = Math.PI - node.theta;
+                node.scaleV -= 0.9;
+            }
+            if (node.y < node.r) {
+                node.y = node.r;
+                node.theta = -node.theta;
+                node.scaleV -= 0.9;
+            } else if (node.y > height - node.r) {
+                node.y = height - node.r;
+                node.theta = -node.theta;
+                node.scaleV -= 0.9;
+            }
+        } else {
+            if (outX) {
+                node.x = node.x < 0 ? width + node.r : -node.r;
+                node.trailLen = 0;
+            }
+            if (outY) {
+                node.y = node.y < 0 ? height + node.r : -node.r;
+                node.trailLen = 0;
+            }
         }
     }
 

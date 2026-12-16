@@ -1,5 +1,10 @@
 import type { Palette } from "./palette";
 
+export type NodeKind = 0 | 1;
+
+export const BOUNCE: NodeKind = 0;
+export const WRAP: NodeKind = 1;
+
 export const HEAT_BASE = 0;
 export const HEAT_STRESS = 1;
 
@@ -19,6 +24,7 @@ export class FieldNode {
     scaleV = 0;
     hover = 0;
     stress = 0;
+    kind: NodeKind = BOUNCE;
     trailX: Float32Array;
     trailY: Float32Array;
     trailHead = 0;
