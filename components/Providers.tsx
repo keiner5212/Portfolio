@@ -8,6 +8,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { DEFAULT_THEME } from "@/lib/constants";
 import { SkipLink } from "@/components/ui/skip-link";
 import { NoiseOverlay } from "@/components/ui/noise-overlay";
+import { ServiceWorker } from "@/components/ServiceWorker";
 
 export function Providers({ children }: { children: React.ReactNode }) {
 	useEffect(() => {
@@ -26,6 +27,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 			<MotionConfig reducedMotion="user">
 				<SkipLink />
 				<NoiseOverlay />
+				<ServiceWorker />
 				<TooltipProvider delayDuration={150}>{children}</TooltipProvider>
 				<Toaster />
 			</MotionConfig>
