@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { GithubIcon } from "@/components/ui/github-icon";
 import { ArrowUpRight } from "lucide-react";
 import { fadeUp } from "@/lib/motion";
+import { Button } from "@/components/ui/button";
 
 interface FinalCardProps {
 	title: string;
@@ -26,19 +27,21 @@ export function FinalCard({ title, description, buttonText, href }: FinalCardPro
 					<p className="text-sm text-muted-foreground text-pretty max-w-xs">
 						{description}
 					</p>
-					<a
-						href={href}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="group relative inline-flex items-center gap-2 rounded-full relief-raised px-5 py-3 text-sm font-medium text-foreground transition-[box-shadow,transform] duration-200 hover:-translate-y-px active:translate-y-0 active:relief-inset"
-					>
-						<GithubIcon className="size-5" aria-hidden />
-						<span>{buttonText}</span>
-						<ArrowUpRight
-							className="size-4 text-muted-foreground transition-all group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-							aria-hidden
-						/>
-					</a>
+					<Button asChild className="group">
+						<a
+							href={href}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="inline-flex items-center gap-2"
+						>
+							<GithubIcon className="size-5" aria-hidden />
+							<span>{buttonText}</span>
+							<ArrowUpRight
+								className="size-4 text-muted-foreground transition-all group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+								aria-hidden
+							/>
+						</a>
+					</Button>
 				</CardContent>
 			</Card>
 		</motion.div>

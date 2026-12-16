@@ -7,6 +7,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ModeToggle } from "@/components/mode-toggle";
 import LanguageToggle from "@/components/LanguageToggle";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 import { EASE, DUR } from "@/lib/motion";
 
 interface NavLink {
@@ -98,16 +99,17 @@ const Header = ({ lang, t }: HeaderProps) => {
 					<div className="flex items-center gap-2.5">
 						<ModeToggle />
 						<LanguageToggle />
-						<button
-							type="button"
+						<Button
+							variant="outline"
+							size="icon"
 							onClick={toggleMenu}
-							className="md:hidden inline-flex size-11 items-center justify-center rounded-full relief-flat transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+							className="md:hidden text-muted-foreground hover:text-foreground"
 							aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
 							aria-expanded={isMenuOpen}
 							aria-controls="mobile-menu"
 						>
-							{isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-						</button>
+							{isMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+						</Button>
 					</div>
 				</div>
 			</div>

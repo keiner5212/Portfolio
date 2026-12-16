@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface TechChipsProps {
@@ -50,16 +51,15 @@ export function TechChips({ technologies, projectIndex }: TechChipsProps) {
 	return (
 		<div className="relative flex items-center mb-2 min-h-[60px]">
 			{arrows.left && (
-				<motion.button
-					type="button"
+				<Button
+					variant="outline"
+					size="icon"
 					aria-label="Scroll technologies left"
 					onClick={() => scroll("left")}
-					whileHover={{ scale: 1.1 }}
-					whileTap={{ scale: 0.9 }}
-					className="absolute left-0 z-10 inline-flex size-8 items-center justify-center rounded-full relief-flat text-muted-foreground"
+					className="absolute left-0 z-10 size-8 text-muted-foreground"
 				>
 					<ChevronLeft className="size-4" />
-				</motion.button>
+				</Button>
 			)}
 			<div
 				ref={scrollRef}
@@ -83,16 +83,15 @@ export function TechChips({ technologies, projectIndex }: TechChipsProps) {
 				))}
 			</div>
 			{arrows.right && (
-				<motion.button
-					type="button"
+				<Button
+					variant="outline"
+					size="icon"
 					aria-label="Scroll technologies right"
 					onClick={() => scroll("right")}
-					whileHover={{ scale: 1.1 }}
-					whileTap={{ scale: 0.9 }}
-					className="absolute right-0 z-10 inline-flex size-8 items-center justify-center rounded-full relief-flat text-muted-foreground"
+					className="absolute right-0 z-10 size-8 text-muted-foreground"
 				>
 					<ChevronRight className="size-4" />
-				</motion.button>
+				</Button>
 			)}
 		</div>
 	);

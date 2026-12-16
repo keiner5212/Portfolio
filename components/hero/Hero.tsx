@@ -122,7 +122,7 @@ const Hero = ({ t }: { t: HeroTranslation }) => {
                                 <Button
                                     asChild
                                     size="default"
-                                    className="group h-11 rounded-full bg-background px-6 text-sm font-medium text-foreground relief-raised transition-all duration-200 hover:-translate-y-px active:translate-y-0 active:relief-inset"
+                                    className="group"
                                 >
                                     <a href="#contact" className="inline-flex items-center gap-2">
                                         {t.cta}

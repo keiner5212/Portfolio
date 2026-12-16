@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
 import Image from "next/image";
@@ -32,9 +33,6 @@ interface View {
 }
 
 const RESTING: View = { scale: MIN_SCALE, offset: { x: 0, y: 0 } };
-
-const CONTROL_CLASS =
-    "inline-flex size-11 items-center justify-center rounded-full relief-raised text-foreground transition-transform duration-150 hover:-translate-y-px active:translate-y-0 active:relief-inset disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
@@ -343,60 +341,61 @@ export const ImageViewerDialog = ({
                 </div>
 
                 {/* Controls never close the viewer */}
-                <button
-                    type="button"
+                <Button
+                    variant="outline"
+                    size="icon"
                     aria-label="Close image viewer"
                     onClick={stop(onClose)}
-                    className={cn(CONTROL_CLASS, "absolute right-4 top-4 z-30 sm:right-6 sm:top-6")}
+                    className="absolute right-4 top-4 z-30 sm:right-6 sm:top-6"
                 >
                     <X className="size-5" />
-                </button>
+                </Button>
                 {count > 1 && (
                     <>
                         <div className="absolute left-3 top-1/2 z-30 -translate-y-1/2 sm:left-6">
-                            <button
-                                type="button"
+                            <Button
+                                variant="outline"
+                                size="icon"
                                 aria-label="Previous image"
                                 onClick={stop(() => goTo(-1))}
-                                className={CONTROL_CLASS}
                             >
                                 <ChevronLeft className="size-5" />
-                            </button>
+                            </Button>
                         </div>
                         <div className="absolute right-3 top-1/2 z-30 -translate-y-1/2 sm:right-6">
-                            <button
-                                type="button"
+                            <Button
+                                variant="outline"
+                                size="icon"
                                 aria-label="Next image"
                                 onClick={stop(() => goTo(1))}
-                                className={CONTROL_CLASS}
                             >
                                 <ChevronRight className="size-5" />
-                            </button>
+                            </Button>
                         </div>
                     </>
                 )}
                 <div className="absolute bottom-5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3">
-                    <button
-                        type="button"
+                    <Button
+                        variant="outline"
+                        size="icon"
                         aria-label="Zoom out"
                         disabled={!isZoomed}
                         onClick={stop(() => zoomAround(scale - 0.5, frameCenter()))}
-                        className={CONTROL_CLASS}
                     >
                         <ZoomOut className="size-5" />
-                    </button>
+                    </Button>
                     <span className="rounded-full relief-flat px-4 py-1.5 text-xs font-medium tabular-nums text-foreground">
                         {safeIndex + 1} / {count}
                     </span>
-                    <button
-                        type="button"
+                    <Button
+                        variant="outline"
+                        size="icon"
                         aria-label="Zoom in"
                         disabled={scale >= MAX_SCALE}
                         onClick={stop(() => zoomAround(scale + 0.5, frameCenter()))}
-                        className={CONTROL_CLASS}
                     >
                         <ZoomIn className="size-5" />
-                    </button>
+                    </Button>
                 </div>
             </DialogContent>
         </Dialog>

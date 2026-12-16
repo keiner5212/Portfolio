@@ -4,50 +4,64 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 import { cn } from '@/lib/utils';
 
+// Capped variants carry the .btn recipe (see globals.css): the seat is the
+// root, the cap is .btn-inner and its padding comes from --btn-px
 const buttonVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap rounded-full text-sm font-medium transition-[box-shadow,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50',
-  {
-    variants: {
-      variant: {
-        default: 'relief-raised text-foreground hover:-translate-y-px active:translate-y-0 active:relief-inset',
-        destructive:
-          'relief-raised text-destructive hover:-translate-y-px active:translate-y-0 active:relief-inset',
-        outline: 'relief-flat text-foreground hover:-translate-y-px active:translate-y-0 active:relief-inset',
-        secondary: 'relief-flat text-secondary-foreground hover:-translate-y-px active:translate-y-0 active:relief-inset',
-        ghost: 'text-muted-foreground hover:relief-flat hover:text-foreground',
-        link: 'text-foreground underline-offset-4 hover:underline',
-      },
-      size: {
-        default: 'h-11 px-5 py-2',
-        sm: 'h-10 px-4',
-        lg: 'h-12 px-8',
-        icon: 'size-11',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
-      size: 'default',
-    },
-  }
+    'inline-flex items-center justify-center whitespace-nowrap rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50',
+    {
+        variants: {
+            variant: {
+                default: 'btn text-foreground',
+                destructive: 'btn text-destructive',
+                outline: 'btn text-foreground',
+                secondary: 'btn text-secondary-foreground',
+                ghost: 'text-muted-foreground hover:bg-background/60 hover:text-foreground',
+                link: 'text-foreground underline-offset-4 hover:underline',
+            },
+            size: {
+                default: 'h-11 [--btn-px:1.25rem]',
+                sm: 'h-10 [--btn-px:1rem]',
+                lg: 'h-12 [--btn-px:2rem]',
+                icon: 'btn-icon size-11',
+            },
+        },
+        defaultVariants: {
+            variant: 'default',
+            size: 'default',
+        },
+    }
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
-  asChild?: boolean;
+    asChild?: boolean;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : 'button';
-    return (
-      <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
-        {...props}
-      />
-    );
-  }
+    ({ className, variant, size, asChild = false, children, ...props }, ref) => {
+        const Comp = asChild ? Slot : 'button';
+        const capped = variant !== 'ghost' && variant !== 'link';
+        const cap = (content: React.ReactNode) => (
+            <span className="btn-outer">
+                <span className="btn-inner">{content}</span>
+            </span>
+        );
+
+        let inner = children;
+        if (capped) {
+            // With asChild the cap has to sit inside the child element so the
+            // whole control stays the click target
+            if (asChild && React.isValidElement(children)) {
+                const child = children as React.ReactElement<React.HTMLAttributes<HTMLElement>>;
+                inner = React.cloneElement(child, {}, cap(child.props.children));
+            } else {
+                inner = cap(children);
+            }
+        }
+
+        return <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props}>{inner}</Comp>;
+    }
 );
 Button.displayName = 'Button';
 

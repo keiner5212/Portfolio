@@ -98,6 +98,12 @@
 		--crystal-sheen: rgb(255 255 255 / 0.22);
 		--crystal-sheen-soft: rgb(255 255 255 / 0.1);
 
+		/* Push button: a dark seat behind a cap lit from the top-left, with
+		   rims of shade and light inside it. The recipe fixes the alphas */
+		--btn-shade: 32 12% 20%;
+		--btn-cap-hi: 42 30% 96%;
+		--btn-cap-lo: 38 14% 76%;
+
 		/* Surfaces */
 		--surface-1: 40 24% 92%;
 		--surface-2: 38 18% 89%;
@@ -149,6 +155,10 @@
 
 		--crystal-sheen: rgb(255 255 255 / 0.07);
 		--crystal-sheen-soft: rgb(255 255 255 / 0.035);
+
+		--btn-shade: 0 0% 0%;
+		--btn-cap-hi: 34 8% 24%;
+		--btn-cap-lo: 30 8% 10%;
 
 		--surface-1: 30 8% 10%;
 		--surface-2: 32 8% 14%;
@@ -271,6 +281,98 @@
 	.relief-flat {
 		background: hsl(var(--background));
 		box-shadow: var(--shadow-relief-flat);
+	}
+
+	/* Push button, ported from the reference recipe and kept in em so it
+	   holds at any button size: a dark seat behind the cap, a cap lit from
+	   the top-left with a tight cast shadow under it, and rims of shade and
+	   light inside it. Hover sinks it a hair and shows the seat as a ring */
+	.btn {
+		position: relative;
+		border-radius: 999vw;
+		background-color: hsl(var(--btn-shade) / 0.8);
+		box-shadow:
+			-0.15em -0.15em 0.15em -0.075em hsl(var(--btn-shade) / 0.25),
+			0.0375em 0.0375em 0.0675em 0 hsl(var(--btn-shade) / 0.1);
+	}
+	.btn::after {
+		content: "";
+		position: absolute;
+		z-index: 0;
+		top: -0.15em;
+		left: -0.15em;
+		width: calc(100% + 0.3em);
+		height: calc(100% + 0.3em);
+		border-radius: inherit;
+		background: linear-gradient(-135deg, hsl(var(--btn-shade) / 0.5), transparent 20%, transparent 100%);
+		filter: blur(0.0125em);
+		opacity: 0.25;
+		mix-blend-mode: multiply;
+		pointer-events: none;
+	}
+	.btn-outer {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		height: 100%;
+		border-radius: inherit;
+		transition: box-shadow 300ms ease;
+		box-shadow:
+			0 0.05em 0.05em -0.01em hsl(var(--btn-shade)),
+			0 0.01em 0.01em -0.01em hsl(var(--btn-shade) / 0.5),
+			0.15em 0.3em 0.1em -0.01em hsl(var(--btn-shade) / 0.25);
+	}
+	.btn:hover .btn-outer {
+		box-shadow:
+			0 0 0 0 hsl(var(--btn-shade)),
+			0 0 0 0 hsl(var(--btn-shade) / 0.5),
+			0 0 0 0 hsl(var(--btn-shade) / 0.25);
+	}
+	.btn-inner {
+		position: relative;
+		z-index: 1;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 100%;
+		padding-inline: var(--btn-px, 0);
+		border-radius: inherit;
+		overflow: clip;
+		clip-path: inset(0 0 0 0 round 999vw);
+		background-image: linear-gradient(135deg, hsl(var(--btn-cap-hi)), hsl(var(--btn-cap-lo)));
+		text-shadow: 0 0 0.1em hsl(var(--btn-shade) / 0.12);
+		transition:
+			box-shadow 300ms ease,
+			clip-path 250ms ease,
+			transform 250ms ease;
+		box-shadow:
+			0 0 0 0 inset hsl(var(--btn-shade) / 0.1),
+			-0.05em -0.05em 0.05em 0 inset hsl(var(--btn-shade) / 0.25),
+			0 0 0 0 inset hsl(var(--btn-shade) / 0.1),
+			0 0 0.05em 0.2em inset hsl(0 0% 100% / 0.25),
+			0.025em 0.05em 0.1em 0 inset hsl(0 0% 100%),
+			0.12em 0.12em 0.12em inset hsl(0 0% 100% / 0.25),
+			-0.075em -0.25em 0.25em 0.1em inset hsl(var(--btn-shade) / 0.25);
+	}
+	.btn:hover .btn-inner {
+		clip-path: inset(clamp(1px, 0.0625em, 2px) round 999vw);
+		box-shadow:
+			0.1em 0.15em 0.05em 0 inset hsl(var(--btn-shade) / 0.75),
+			-0.025em -0.03em 0.05em 0.025em inset hsl(var(--btn-shade) / 0.5),
+			0.25em 0.25em 0.2em 0 inset hsl(var(--btn-shade) / 0.5),
+			0 0 0.05em 0.5em inset hsl(0 0% 100% / 0.15),
+			0 0 0 0 inset hsl(0 0% 100%),
+			0.12em 0.12em 0.12em inset hsl(0 0% 100% / 0.25),
+			-0.075em -0.12em 0.2em 0.1em inset hsl(var(--btn-shade) / 0.25);
+	}
+	.btn:active .btn-inner {
+		transform: scale(0.975);
+	}
+	/* Round icon buttons: the cap fills the seat, since their content is
+	   only an icon or an absolutely positioned glyph */
+	.btn.btn-icon .btn-outer,
+	.btn.btn-icon .btn-inner {
+		width: 100%;
 	}
 
 	/* Hero field canvas - the engine flips data-ready once its first frame is up */
