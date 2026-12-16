@@ -41,7 +41,7 @@ const Projects = ({ t }: { t: ProjectsTranslation }) => {
 			<section
 				ref={sectionRef}
 				id="projects"
-				className="relative bg-surface-1 py-14 md:py-20 overflow-hidden"
+				className="relative bg-surface-1 py-12 md:py-16 overflow-hidden"
 			>
 				<motion.div
 					initial="hidden"
@@ -56,7 +56,7 @@ const Projects = ({ t }: { t: ProjectsTranslation }) => {
 						initial="hidden"
 						animate={isInView ? "visible" : "hidden"}
 						variants={staggerContainer(0.06)}
-						className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10 lg:grid-cols-3 lg:gap-14"
+						className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:gap-10"
 					>
 						{t.data.slice(0, visibleProjects).map((project, index) => (
 							<ProjectCard
@@ -81,7 +81,7 @@ const Projects = ({ t }: { t: ProjectsTranslation }) => {
 						)}
 					</motion.div>
 
-					<div className="mt-12 flex min-h-[44px] justify-center">
+					<div className="mt-10 flex min-h-[44px] justify-center">
 						<AnimatePresence mode="wait">
 							{showLoadMore ? (
 								<motion.div

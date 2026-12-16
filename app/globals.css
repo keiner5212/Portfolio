@@ -41,22 +41,23 @@
 		--field-heat: 8 82% 48%;
 
 		/* Relief: one light from the top-left, painted the way the reference
-		   renderer does: two solid colours (base plus 78% of the way to white,
-		   base x 0.74), each through a tight Gaussian of the plate's own
+		   renderer does: two solid colours (base plus 50% of the way to white,
+		   base x 0.80), each through a tight Gaussian of the plate's own
 		   silhouette. That puts the full step right at the edge, which is what
-		   reads as extruded instead of floating. CSS blur is two sigmas, so
-		   10px is sigma 5. These are the fallbacks; the color-mix block
-		   derives them from --background */
-		--relief-light: hsl(45 33% 97%);
-		--relief-dark: hsl(36 6% 66%);
-		--surface-sunken: hsl(39 14% 85%);
+		   reads as extruded instead of floating. These are the fallbacks; the
+		   color-mix block derives them from --background */
+		--relief-light: hsl(39 25% 95%);
+		--relief-dark: hsl(38 8% 71%);
+		--surface-sunken: hsl(39 17% 85%);
 
-		/* Plate geometry: depth first, blur near 1.25x depth, so the band is
-		   at 95% at the edge and gone within 23px */
-		--relief-lift: 8px;
-		--relief-blur: 10px;
-		--relief-lift-far: 4px;
-		--relief-blur-far: 5px;
+		/* Plate geometry copied from the reference renderer (theme.py): depth
+		   5 with sigma 3 for cards and buttons, depth 3 with sigma 2 for
+		   inset wells, depth 3 with sigma 1.5 for compact controls. CSS blur
+		   is two sigmas, so 6px is sigma 3 */
+		--relief-lift: 5px;
+		--relief-blur: 6px;
+		--relief-lift-far: 3px;
+		--relief-blur-far: 4px;
 
 		/* Room a plate needs on every side for its whole shadow ring */
 		--relief-margin: calc(var(--relief-lift) + 1.5 * var(--relief-blur));
@@ -68,8 +69,8 @@
 			inset var(--relief-lift-far) var(--relief-lift-far) var(--relief-blur-far) var(--relief-dark),
 			inset calc(var(--relief-lift-far) * -1) calc(var(--relief-lift-far) * -1) var(--relief-blur-far) var(--relief-light);
 		--shadow-relief-flat:
-			calc(var(--relief-lift-far) * -1) calc(var(--relief-lift-far) * -1) var(--relief-blur-far) var(--relief-light),
-			var(--relief-lift-far) var(--relief-lift-far) var(--relief-blur-far) var(--relief-dark);
+			calc(var(--relief-lift-far) * -1) calc(var(--relief-lift-far) * -1) calc(var(--relief-blur-far) - 1px) var(--relief-light),
+			var(--relief-lift-far) var(--relief-lift-far) calc(var(--relief-blur-far) - 1px) var(--relief-dark);
 
 		/* Push button: a dark seat behind a cap lit from the top-left, with
 		   rims of shade and light inside it. The recipe fixes the alphas */
@@ -116,9 +117,9 @@
 		--field-ink: 38 14% 82%;
 		--field-heat: 8 88% 60%;
 
-		--relief-light: hsl(30 5% 27%);
-		--relief-dark: hsl(30 11% 7%);
-		--surface-sunken: hsl(30 10% 11%);
+		--relief-light: hsl(30 5% 23%);
+		--relief-dark: hsl(30 4% 10%);
+		--surface-sunken: hsl(30 6% 13%);
 
 		--btn-shade: 0 0% 0%;
 		--btn-cap-hi: 34 8% 31%;
@@ -130,20 +131,26 @@
 }
 
 /* Shadows derived from the surface they sit on, as the reference renderer
-   does: light mode highlight = base plus 78% of the way to white, shadow =
-   base x 0.74. Dark mode is recalibrated rather than inverted: 55% black for
-   the shadow, 14% white for the highlight, or the plates read as a grey
-   smear. Unlayered, so these win over the fallbacks inside the base layer */
+   does: light mode highlight = base plus 50% of the way to white, shadow =
+   base x 0.80. Dark mode is recalibrated rather than inverted: 35% black for
+   the shadow, 9% white for the highlight, or the plates read as a grey smear.
+   Both sides step down with the light theme, so the same object reads with the
+   same strength in either theme. Unlayered, so these win over the fallbacks
+   inside the base layer */
 @supports (color: color-mix(in srgb, red, white)) {
 	:root {
-		--relief-light: color-mix(in srgb, hsl(var(--background)) 22%, white);
-		--relief-dark: color-mix(in srgb, hsl(var(--background)) 74%, black);
+		/* The pair keeps the reference's balance instead of its formula: the
+		   lighter the base, the less room the highlight has, so the shadow is
+		   pulled in until both sides read with the same weight */
+		--relief-light: color-mix(in srgb, hsl(var(--background)) 50%, white);
+		--relief-dark: color-mix(in srgb, hsl(var(--background)) 80%, black);
 		--surface-sunken: color-mix(in srgb, hsl(var(--background)) 95%, black);
 	}
+
 	.dark {
-		--relief-light: color-mix(in srgb, hsl(var(--background)) 86%, white);
-		--relief-dark: color-mix(in srgb, hsl(var(--background)) 45%, black);
-		--surface-sunken: color-mix(in srgb, hsl(var(--background)) 82%, black);
+		--relief-light: color-mix(in srgb, hsl(var(--background)) 91%, white);
+		--relief-dark: color-mix(in srgb, hsl(var(--background)) 65%, black);
+		--surface-sunken: color-mix(in srgb, hsl(var(--background)) 88%, black);
 	}
 }
 
@@ -232,28 +239,26 @@
 		background: hsl(var(--background));
 		box-shadow: var(--shadow-relief-raised);
 	}
+
 	.relief-inset {
 		background: var(--surface-sunken);
 		box-shadow: var(--shadow-relief-inset);
 	}
+
 	.relief-flat {
 		background: hsl(var(--background));
 		box-shadow: var(--shadow-relief-flat);
 	}
 
-	/* Groove: a channel carved into the wall (the timeline). Its left inner
-	   wall faces away from the light and its right one catches it, so the
-	   floor runs from the shadow colour to the lit one. The same stack turned
-	   a quarter for a horizontal channel */
+	/* Groove: one channel carved into the wall (the timeline). The floor is
+	   flat so the branches merge with the trunk into a single cut, and the
+	   same rim shadows read the same in both directions */
 	.groove {
 		border-radius: 999vw;
-		background: linear-gradient(90deg, var(--relief-dark), var(--surface-sunken) 60%, var(--relief-light) 100%);
+		background: var(--surface-sunken);
 		box-shadow:
 			inset 2px 2px 2px var(--relief-dark),
 			inset -2px -2px 2px var(--relief-light);
-	}
-	.groove-x {
-		background: linear-gradient(180deg, var(--relief-dark), var(--surface-sunken) 60%, var(--relief-light) 100%);
 	}
 
 	/* Push button, ported from the reference recipe and kept in em so it
@@ -269,6 +274,7 @@
 			-0.15em -0.15em 0.15em -0.075em hsl(var(--btn-shade) / 0.25),
 			0.0375em 0.0375em 0.0675em 0 hsl(var(--btn-shade) / 0.1);
 	}
+
 	.btn::after {
 		content: "";
 		position: absolute;
@@ -284,6 +290,7 @@
 		mix-blend-mode: multiply;
 		pointer-events: none;
 	}
+
 	.btn-outer {
 		position: relative;
 		z-index: 1;
@@ -297,6 +304,7 @@
 			0 0.01em 0.01em -0.01em hsl(var(--btn-shade) / 0.5),
 			0.15em 0.3em 0.1em -0.01em hsl(var(--btn-shade) / 0.25);
 	}
+
 	.btn:hover .btn-outer,
 	.btn[data-pressed="true"] .btn-outer {
 		box-shadow:
@@ -304,6 +312,7 @@
 			0 0 0 0 hsl(var(--btn-shade) / 0.5),
 			0 0 0 0 hsl(var(--btn-shade) / 0.25);
 	}
+
 	.btn-inner {
 		position: relative;
 		z-index: 1;
@@ -333,6 +342,7 @@
 			0.12em 0.12em 0.12em inset hsl(0 0% 100% / 0.25),
 			-0.075em -0.25em 0.25em 0.1em inset hsl(var(--btn-shade) / 0.25);
 	}
+
 	.btn:hover .btn-inner,
 	.btn[data-pressed="true"] .btn-inner {
 		clip-path: inset(clamp(1px, 0.0625em, 2px) round 999vw);
@@ -345,17 +355,39 @@
 			0.12em 0.12em 0.12em inset hsl(0 0% 100% / 0.25),
 			-0.075em -0.12em 0.2em 0.1em inset hsl(var(--btn-shade) / 0.25);
 	}
+
 	.btn:active .btn-inner,
 	.btn[data-pressed="true"] .btn-inner {
 		transform: scale(0.975);
 	}
+
+	/* In the dark theme the white rims would read as a glow, so the cap keeps
+	   only its shade shadows */
+	.dark .btn-inner {
+		box-shadow:
+			0 0 0 0 inset hsl(var(--btn-shade) / 0.1),
+			-0.05em -0.05em 0.05em 0 inset hsl(var(--btn-shade) / 0.25),
+			-0.075em -0.25em 0.25em 0.1em inset hsl(var(--btn-shade) / 0.25);
+	}
+
+	.dark .btn:hover .btn-inner,
+	.dark .btn[data-pressed="true"] .btn-inner {
+		box-shadow:
+			0.1em 0.15em 0.05em 0 inset hsl(var(--btn-shade) / 0.75),
+			-0.025em -0.03em 0.05em 0.025em inset hsl(var(--btn-shade) / 0.5),
+			0.25em 0.25em 0.2em 0 inset hsl(var(--btn-shade) / 0.5),
+			-0.075em -0.12em 0.2em 0.1em inset hsl(var(--btn-shade) / 0.25);
+	}
+
 	/* A disabled control dims its cap alone; the seat would show through it */
 	.btn:disabled {
 		background-color: transparent;
 	}
+
 	.btn:disabled::after {
 		display: none;
 	}
+
 	/* Labels give when the cap is narrower than their text */
 	.btn-label {
 		min-width: 0;
@@ -376,10 +408,12 @@
 			opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
 			transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
 	}
+
 	.hero-field[data-ready] {
 		opacity: 1;
 		transform: scale(1);
 	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.hero-field {
 			transition: none;
@@ -392,6 +426,7 @@
 	.text-balance {
 		text-wrap: balance;
 	}
+
 	.text-pretty {
 		text-wrap: pretty;
 	}
@@ -399,20 +434,24 @@
 
 /* Refined scrollbar */
 * {
-	scrollbar-color: hsl(var(--foreground) / 0.30) transparent;
+	scrollbar-color: hsl(var(--foreground) / 0.3) transparent;
 	scrollbar-width: thin;
 }
+
 .dark * {
 	scrollbar-color: hsl(var(--foreground) / 0.25) transparent;
 }
+
 *::-webkit-scrollbar {
 	width: 8px;
 	height: 8px;
 }
+
 *::-webkit-scrollbar-thumb {
 	background: hsl(var(--foreground) / 0.25);
 	border-radius: 9999px;
 }
+
 *::-webkit-scrollbar-track {
 	background: transparent;
 }

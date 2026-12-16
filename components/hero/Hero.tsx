@@ -42,14 +42,14 @@ const Hero = ({ t }: { t: HeroTranslation }) => {
     }, []);
 
     return (
-        <section className="bg-background py-10 md:py-14">
+        <section className="bg-background py-8 md:py-12">
             {/* Hero plate: one more card raised from the wall */}
             <div className="mx-auto max-w-7xl px-6">
                 <div className="relative overflow-hidden rounded-2xl relief-raised">
                     {/* Points field: WebGPU with a Canvas 2D fallback, lazy loaded and faded in */}
                     <HeroField theme={mounted ? effectiveTheme : "light"} />
 
-                    <div className="relative z-10 px-8 py-12 md:px-12 md:py-16">
+                    <div className="relative z-10 px-7 py-10 md:px-10 md:py-14">
                         <div className="flex flex-col items-center text-center md:flex-row md:justify-center md:items-center md:gap-10 md:text-left">
                             {/* Profile picture — appears first */}
                             <motion.div

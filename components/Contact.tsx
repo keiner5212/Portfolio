@@ -36,7 +36,7 @@ const Contact = ({
     return (
         <section
             id="contact"
-            className="relative bg-background py-14 md:py-20 overflow-hidden"
+            className="relative bg-background py-12 md:py-16 overflow-hidden"
         >
             <motion.div
                 initial="hidden"
@@ -47,7 +47,7 @@ const Contact = ({
             >
                 <SectionHeading title={t.title} />
 
-                <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-start">
+                <div className="grid gap-8 lg:grid-cols-2 lg:gap-12 items-start">
                     <motion.div
                         ref={contactRef}
                         initial="hidden"
@@ -57,7 +57,7 @@ const Contact = ({
                             duration: reduced ? 0 : DUR.slow,
                             ease: EASE.outExpo,
                         }}
-                        className="relative rounded-2xl relief-inset p-7 md:p-9 space-y-7"
+                        className="relative rounded-2xl relief-inset p-6 md:p-8 space-y-6"
                     >
                         <div className="space-y-2">
                             <h3 className="text-lg md:text-xl font-heading font-semibold">
@@ -79,7 +79,7 @@ const Contact = ({
                             </a>
                         </Button>
 
-                        <div className="space-y-3 border-t border-border/50 pt-6">
+                        <div className="space-y-3 border-t border-border/50 pt-5">
                             <p className="text-xs uppercase tracking-wider text-muted-foreground">
                                 {t.socialTitle}
                             </p>

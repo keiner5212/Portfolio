@@ -26,7 +26,7 @@ const About = ({ t }: { t: AboutTranslation }) => {
 	return (
 		<section
 			id="about"
-			className="relative bg-surface-1 py-14 md:py-20 overflow-hidden"
+			className="relative bg-surface-1 py-12 md:py-16 overflow-hidden"
 		>
 			<motion.div
 				initial="hidden"
@@ -43,7 +43,7 @@ const About = ({ t }: { t: AboutTranslation }) => {
 					viewport={inViewTrigger}
 					variants={fadeUp}
 					transition={{ duration: reduced ? 0 : DUR.slow, ease: EASE.outExpo, delay: reduced ? 0 : 0.1 }}
-					className="mx-auto mb-12 text-center text-base md:text-lg text-muted-foreground text-pretty whitespace-pre-line leading-relaxed"
+					className="mx-auto mb-10 text-center text-base md:text-lg text-muted-foreground text-pretty whitespace-pre-line leading-relaxed"
 				>
 					{t.content}
 				</motion.p>
@@ -54,7 +54,7 @@ const About = ({ t }: { t: AboutTranslation }) => {
 						whileInView="visible"
 						viewport={inViewTrigger}
 						variants={staggerContainer(0.12)}
-						className="grid gap-8 md:grid-cols-3 md:gap-10 lg:gap-14"
+						className="grid gap-6 md:grid-cols-3 md:gap-8 lg:gap-10"
 					>
 						{CATEGORIES.map(({ key, label, icon: Icon }) => (
 							<motion.div
@@ -62,8 +62,8 @@ const About = ({ t }: { t: AboutTranslation }) => {
 								variants={fadeUp}
 								className="group"
 							>
-								<Card className="relative h-full p-7 md:p-8">
-									<CardHeader className="p-0 pb-5">
+								<Card className="relative h-full p-6 md:p-7">
+									<CardHeader className="p-0 pb-4">
 										<CardTitle className="flex items-center gap-3 text-lg md:text-xl">
 											<span className="inline-flex size-11 items-center justify-center rounded-full relief-flat text-foreground">
 												<Icon className="size-5" />
