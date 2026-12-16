@@ -6,14 +6,16 @@ import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ModeToggle } from "@/components/mode-toggle";
 import LanguageToggle from "@/components/LanguageToggle";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { EASE, DUR } from "@/lib/motion";
 
 interface NavLink {
+	id: string;
 	href: string;
 	label: string;
 }
+
+const SECTION_IDS = ["about", "experience", "projects", "contact"];
 
 interface HeaderProps {
 	lang: string;
@@ -27,26 +29,41 @@ interface HeaderProps {
 
 const Header = ({ lang, t }: HeaderProps) => {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
-	const [scrolled, setScrolled] = useState(false);
+	const [active, setActive] = useState<string | null>(null);
 	const reduced = useReducedMotion();
-
-	useEffect(() => {
-		const onScroll = () => {
-			const next = window.scrollY > 16;
-			setScrolled((prev) => (prev === next ? prev : next));
-		};
-		onScroll();
-		window.addEventListener("scroll", onScroll, { passive: true });
-		return () => window.removeEventListener("scroll", onScroll);
-	}, []);
 
 	const toggleMenu = () => setIsMenuOpen((v) => !v);
 
+	// The section button whose section sits in the middle band of the viewport
+	// stays pressed, like a radio preset
+	useEffect(() => {
+		const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+			(section): section is HTMLElement => section !== null,
+		);
+		if (sections.length === 0) return;
+		const observer = new IntersectionObserver(
+			(entries) => {
+				const visible = entries.filter((entry) => entry.isIntersecting);
+				if (visible.length === 0) return;
+				const anchor = window.innerHeight * 0.4;
+				const nearest = visible.reduce((best, entry) =>
+					Math.abs(entry.boundingClientRect.top - anchor) < Math.abs(best.boundingClientRect.top - anchor)
+						? entry
+						: best,
+				);
+				setActive(nearest.target.id);
+			},
+			{ rootMargin: "-35% 0px -55% 0px" },
+		);
+		sections.forEach((section) => observer.observe(section));
+		return () => observer.disconnect();
+	}, []);
+
 	const links: NavLink[] = [
-		{ href: `/${lang}#about`, label: t.about },
-		{ href: `/${lang}#experience`, label: t.experience },
-		{ href: `/${lang}#projects`, label: t.projects },
-		{ href: `/${lang}#contact`, label: t.contact },
+		{ id: "about", href: `/${lang}#about`, label: t.about },
+		{ id: "experience", href: `/${lang}#experience`, label: t.experience },
+		{ id: "projects", href: `/${lang}#projects`, label: t.projects },
+		{ id: "contact", href: `/${lang}#contact`, label: t.contact },
 	];
 
 	return (
@@ -54,10 +71,7 @@ const Header = ({ lang, t }: HeaderProps) => {
 			initial={reduced ? false : { y: -40, opacity: 0 }}
 			animate={{ y: 0, opacity: 1 }}
 			transition={{ duration: DUR.slow, ease: EASE.outExpo }}
-			className={cn(
-				"sticky top-0 z-50 w-full transition-colors duration-300",
-				scrolled ? "bg-background" : "bg-background",
-			)}
+			className="sticky top-0 z-50 w-full bg-background"
 		>
 			<div className="absolute inset-x-0 bottom-0 h-px section-divider" aria-hidden />
 			<div className="mx-auto flex h-16 max-w-7xl items-center px-6">
@@ -73,16 +87,19 @@ const Header = ({ lang, t }: HeaderProps) => {
 							Keiner José Alvarado
 						</span>
 					</Link>
-					<nav className="flex items-center space-x-1 text-sm font-medium">
+					<nav className="flex items-center gap-3 text-sm font-medium">
 						{links.map((link) => (
-							<Link
+							<Button
 								key={link.href}
-								href={link.href}
-								className="group relative rounded-full px-3 py-1.5 text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+								variant="outline"
+								size="sm"
+								asChild
+								data-pressed={active === link.id || undefined}
+								aria-current={active === link.id ? "location" : undefined}
+								className="text-muted-foreground hover:text-foreground data-[pressed=true]:text-foreground"
 							>
-								{link.label}
-								<span className="absolute -bottom-0.5 left-3 right-3 h-[2px] origin-left scale-x-0 rounded-full bg-foreground transition-transform duration-300 group-hover:scale-x-100" />
-							</Link>
+								<Link href={link.href}>{link.label}</Link>
+							</Button>
 						))}
 					</nav>
 				</div>
