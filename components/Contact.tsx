@@ -74,7 +74,7 @@ const Contact = ({
                             className="w-full h-11"
                         >
                             <a href={`mailto:${links.email}`}>
-                                <Mail className="mr-2 size-4" />
+                                <Mail className="size-4" />
                                 {t.emailCta}
                             </a>
                         </Button>

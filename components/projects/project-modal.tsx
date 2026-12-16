@@ -84,15 +84,15 @@ export function ProjectModal({
 							<Button
 								variant="outline"
 								disabled
-								className="w-full sm:w-auto h-11 sm:h-10"
+								className="w-full sm:w-auto"
 							>
-								<GithubIcon className="mr-2 size-4" /> (Private)
+								<GithubIcon className="size-4" /> (Private)
 							</Button>
 						) : (
 							<Button
 								variant="outline"
 								asChild
-								className="w-full sm:w-auto h-11 sm:h-10"
+								className="w-full sm:w-auto"
 							>
 								<a
 									href={project.github[0]}
@@ -100,7 +100,7 @@ export function ProjectModal({
 									rel="noopener noreferrer"
 									className="flex items-center justify-center text-sm"
 								>
-									<GithubIcon className="mr-2 size-4" /> {viewGithub}
+									<GithubIcon className="size-4" /> {viewGithub}
 								</a>
 							</Button>
 						)
@@ -109,7 +109,7 @@ export function ProjectModal({
 						<Button
 							variant="outline"
 							asChild
-							className="w-full sm:w-auto h-11 sm:h-10"
+							className="w-full sm:w-auto"
 						>
 							<a
 								href={project.website}
@@ -117,7 +117,7 @@ export function ProjectModal({
 								rel="noopener noreferrer"
 								className="flex items-center justify-center text-sm"
 							>
-								<ExternalLink className="mr-2 size-4" /> {viewWebsite}
+								<ExternalLink className="size-4" /> {viewWebsite}
 							</a>
 						</Button>
 					)}

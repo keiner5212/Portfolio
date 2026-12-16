@@ -97,7 +97,7 @@ const Projects = ({ t }: { t: ProjectsTranslation }) => {
 										variant="outline"
 									>
 										{t.viewMore}
-										<ArrowDown className="ml-2 size-4" />
+										<ArrowDown className="size-4" />
 									</Button>
 								</motion.div>
 							) : showShowLess ? (
@@ -114,7 +114,7 @@ const Projects = ({ t }: { t: ProjectsTranslation }) => {
 										variant="outline"
 									>
 										{t.viewLess}
-										<ArrowUp className="ml-2 size-4" />
+										<ArrowUp className="size-4" />
 									</Button>
 								</motion.div>
 							) : null}
