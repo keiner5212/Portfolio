@@ -34,6 +34,9 @@ export const FIELD = {
     bondPull: 26,
     snapThreshold: 0.12,
     snapForce: 150,
+    // a snap may only nudge a node, never throw it back against its own
+    // heading, so a reflection off an edge stays a reflection
+    snapKickMax: 0.6,
     snapDecay: 9,
     stressDecay: 2.4,
     pulseSpeed: 0.32,
@@ -53,6 +56,8 @@ export const FIELD = {
     trailSamples: 14,
     trailInterval: 0.05,
     trailAlpha: 0.4,
+    // seconds for a node that reappeared at the opposite edge to fade in
+    fadeInTime: 0.4,
 
     shockwaveSpeed: 520,
     shockwaveBand: 90,

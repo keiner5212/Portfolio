@@ -149,8 +149,10 @@ export function stepField(state: FieldState, dt: number, pointer: PointerState):
             (-FIELD.springStiffness * (node.scale - targetScale) - FIELD.springDamping * node.scaleV) * dt;
         node.scale += node.scaleV * dt;
 
+        node.fade = Math.min(1, node.fade + dt / FIELD.fadeInTime);
         node.alpha =
             node.baseAlpha *
+            node.fade *
             (1 -
                 FIELD.twinkleDepth +
                 FIELD.twinkleDepth * Math.sin(time * node.twinkleRate + node.twinklePhase));
@@ -167,6 +169,7 @@ export function stepField(state: FieldState, dt: number, pointer: PointerState):
             node.theta = rand(0, Math.PI * 2);
             node.ix = 0;
             node.iy = 0;
+            node.fade = 0;
             node.scaleV -= 0.9;
         } else if (node.kind === BOUNCE) {
             // A reflection mirrors the whole velocity: the direction angle and
@@ -197,10 +200,21 @@ export function stepField(state: FieldState, dt: number, pointer: PointerState):
             if (outX) {
                 node.x = node.x < 0 ? width + node.r : -node.r;
                 node.trailLen = 0;
+                node.fade = 0;
             }
             if (outY) {
                 node.y = node.y < 0 ? height + node.r : -node.r;
                 node.trailLen = 0;
+                node.fade = 0;
+            }
+            // a node that reappeared keeps its heading: the threads to the
+            // nodes it left behind are released without the recoil of a snap
+            if (outX || outY) {
+                for (let j = 0; j < nodes.length; j++) {
+                    if (j === i) continue;
+                    const pair = i < j ? i * nodes.length + j : j * nodes.length + i;
+                    if (bonds[pair] > 0) snapped[pair] = 1;
+                }
             }
         }
     }
@@ -281,10 +295,12 @@ export function stepField(state: FieldState, dt: number, pointer: PointerState):
                     const ux = dist > 0.001 ? dx / dist : 1;
                     const uy = dist > 0.001 ? dy / dist : 0;
                     const recoil = FIELD.snapForce * bond;
-                    a.ix += ux * recoil;
-                    a.iy += uy * recoil;
-                    b.ix -= ux * recoil;
-                    b.iy -= uy * recoil;
+                    const kickA = Math.min(recoil, FIELD.snapKickMax * a.speed);
+                    const kickB = Math.min(recoil, FIELD.snapKickMax * b.speed);
+                    a.ix += ux * kickA;
+                    a.iy += uy * kickA;
+                    b.ix -= ux * kickB;
+                    b.iy -= uy * kickB;
                     a.stress = Math.max(a.stress, bond);
                     b.stress = Math.max(b.stress, bond);
                 }

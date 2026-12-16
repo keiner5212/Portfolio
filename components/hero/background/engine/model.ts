@@ -20,6 +20,7 @@ export class FieldNode {
     twinklePhase = 0;
     baseAlpha = 0.6;
     alpha = 0.6;
+    fade = 1;
     scale = 1;
     scaleV = 0;
     hover = 0;
