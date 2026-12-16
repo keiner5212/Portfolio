@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useTheme } from "next-themes";
 
-import { useCanvasAnimation } from "./background/useCanvasAnimation";
+import { HeroField } from "./background/HeroField";
 import SocialLinks from "@/components/SocialLinks";
 import { Button } from "@/components/ui/button";
 import { EASE } from "@/lib/motion";
@@ -33,7 +33,6 @@ const calculateAge = (birthDate: string) => {
 };
 
 const Hero = ({ t }: { t: HeroTranslation }) => {
-	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const [mounted, setMounted] = useState(false);
 	const { resolvedTheme } = useTheme();
 	const effectiveTheme = resolvedTheme === "dark" ? "dark" : "light";
@@ -42,24 +41,17 @@ const Hero = ({ t }: { t: HeroTranslation }) => {
 		setMounted(true);
 	}, []);
 
-	useCanvasAnimation(canvasRef, mounted ? effectiveTheme : "light");
-
 	return (
-		<section className="relative overflow-hidden bg-background py-10 md:py-14">
-			{/* Custom animated points layer (drift + twinkle) */}
-			<div
-				aria-hidden
-				className="floating-points [mask-image:radial-gradient(70%_65%_at_50%_50%,black,transparent_85%)]"
-			/>
+		<section className="bg-background py-6 md:py-10">
+			{/* Crystal block embedded in the page surface, edge to edge */}
+			<div className="relative w-full overflow-hidden rounded-[2rem] bg-card shadow-relief-inset">
+				{/* Points field: WebGPU with a Canvas 2D fallback, lazy loaded and faded in */}
+				<HeroField theme={mounted ? effectiveTheme : "light"} />
 
-			{/* Canvas points animation (WebGPU / Canvas 2D fallback) */}
-			<canvas
-				ref={canvasRef}
-				aria-hidden
-				className="pointer-events-none absolute inset-0 h-full w-full opacity-60"
-			/>
+				{/* Glass edges of the block */}
+				<div aria-hidden className="hero-crystal" />
 
-			<div className="relative z-10 mx-auto max-w-7xl px-6">
+				<div className="relative z-10 px-6 py-10 md:px-10 md:py-14">
 				<div className="flex flex-col items-center text-center md:flex-row md:justify-center md:items-center md:gap-10 md:text-left">
 					{/* Profile picture — appears first */}
 					<motion.div
@@ -74,7 +66,7 @@ const Hero = ({ t }: { t: HeroTranslation }) => {
 							width={100}
 							height={100}
 							priority
-							className="size-[100px] rounded-full border-4 border-primary/20 object-cover shadow-lg"
+							className="size-[100px] rounded-full object-cover relief-raised"
 						/>
 					</motion.div>
 
@@ -82,8 +74,8 @@ const Hero = ({ t }: { t: HeroTranslation }) => {
 					<div className="flex flex-col items-center md:items-start max-w-2xl">
 						{/* Name — slightly after pic */}
 						<motion.h1
-							initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
-							animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+							initial={{ opacity: 0, y: 20 }}
+							animate={{ opacity: 1, y: 0 }}
 							transition={{ duration: 0.6, delay: 0.18, ease: EASE.outExpo }}
 							className="font-heading font-bold text-balance text-4xl sm:text-5xl md:text-6xl tracking-tight"
 						>
@@ -120,7 +112,7 @@ const Hero = ({ t }: { t: HeroTranslation }) => {
 							<Button
 								asChild
 								size="default"
-								className="group h-11 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground shadow-glow-primary transition-all duration-300 hover:translate-x-1 active:scale-[0.98]"
+								className="group h-11 rounded-full bg-background px-6 text-sm font-medium text-foreground relief-raised transition-all duration-200 hover:-translate-y-px active:translate-y-0 active:relief-inset"
 							>
 								<a href="#contact" className="inline-flex items-center gap-2">
 									{t.cta}
@@ -130,6 +122,7 @@ const Hero = ({ t }: { t: HeroTranslation }) => {
 							<SocialLinks />
 						</motion.div>
 					</div>
+				</div>
 				</div>
 			</div>
 		</section>
