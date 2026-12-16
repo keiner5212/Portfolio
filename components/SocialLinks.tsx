@@ -86,7 +86,7 @@ const SocialLinks = () => {
 	};
 
 	return (
-		<div className="flex items-center gap-1">
+		<div className="flex items-center gap-2.5">
 			<SocialAnchor href={links.github} icon={GithubIcon} label="GitHub" />
 			<SocialAnchor href={links.linkedin} icon={Linkedin} label="LinkedIn" />
 			<SocialCopyButton icon={Mail} onCopy={copyEmail} />

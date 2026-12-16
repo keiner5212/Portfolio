@@ -31,7 +31,7 @@ export function ProjectLinks({
 	viewWebsite,
 }: ProjectLinksProps) {
 	return (
-		<div className="flex flex-col sm:flex-row gap-2 w-full">
+		<div className="flex flex-col sm:flex-row gap-3 w-full">
 			{github.length > 1 ? (
 				<DropdownMenu>
 					<DropdownMenuTrigger asChild>

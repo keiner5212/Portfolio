@@ -29,7 +29,7 @@ export function Phrases({ lang, loading }: { lang: Lang; loading: string }) {
 
     if (!phrase) {
         return (
-            <div className="rounded-2xl relief-raised p-6 md:p-8 min-h-[280px] flex items-center justify-center text-sm text-muted-foreground">
+            <div className="rounded-2xl relief-raised p-7 md:p-9 min-h-[280px] flex items-center justify-center text-sm text-muted-foreground">
                 {loading}
             </div>
         );

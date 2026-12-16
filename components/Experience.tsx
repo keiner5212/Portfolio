@@ -82,7 +82,7 @@ const Experience = ({ t }: { t: ExperienceTranslation }) => {
 	return (
 		<section
 			id="experience"
-			className="relative bg-background py-10 md:py-14 lg:py-16 overflow-hidden"
+			className="relative bg-background py-14 md:py-20 overflow-hidden"
 		>
 			<motion.div
 				initial="hidden"
@@ -105,7 +105,7 @@ const Experience = ({ t }: { t: ExperienceTranslation }) => {
 						aria-hidden
 					/>
 
-					<div className="space-y-8">
+					<div className="space-y-12 md:space-y-14">
 						{experiences.map((exp, index) => {
 							const isEven = index % 2 === 0;
 							const formattedPeriod = formatPeriod(exp.period, t.present, lang);
@@ -129,7 +129,7 @@ const Experience = ({ t }: { t: ExperienceTranslation }) => {
 								>
 									{/* Timeline dot */}
 									<motion.div
-										className={`absolute left-4 z-10 size-4 rounded-full relief-raised ${
+										className={`absolute left-4 z-10 size-4 rounded-full relief-flat ${
 											isEven
 												? "lg:left-[calc(50%-0.875rem)]"
 												: "lg:left-[calc(50%-0.875rem)]"
@@ -158,7 +158,7 @@ const Experience = ({ t }: { t: ExperienceTranslation }) => {
 											}`}
 										/>
 										<Card className="relative overflow-hidden p-0">
-											<CardHeader className="p-6 pb-3">
+											<CardHeader className="p-7 md:p-8 pb-4">
 												<CardTitle className="text-lg md:text-xl flex items-center gap-2 font-semibold">
 													<span className="inline-flex size-8 items-center justify-center rounded-full relief-flat text-foreground">
 														<Briefcase className="size-4" />
@@ -199,7 +199,7 @@ const Experience = ({ t }: { t: ExperienceTranslation }) => {
 													</div>
 												</div>
 											</CardHeader>
-											<CardContent className="p-6 pt-0">
+											<CardContent className="p-7 md:p-8 pt-0">
 												<p className="text-muted-foreground leading-relaxed text-pretty whitespace-pre-line">
 													{exp.description}
 												</p>

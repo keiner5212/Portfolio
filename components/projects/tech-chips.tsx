@@ -48,7 +48,7 @@ export function TechChips({ technologies, projectIndex }: TechChipsProps) {
 	};
 
 	return (
-		<div className="relative flex items-center mb-4 min-h-[32px]">
+		<div className="relative flex items-center mb-3 min-h-[52px]">
 			{arrows.left && (
 				<motion.button
 					type="button"
@@ -64,7 +64,7 @@ export function TechChips({ technologies, projectIndex }: TechChipsProps) {
 			<div
 				ref={scrollRef}
 				id={`technologies${projectIndex}`}
-				className="flex overflow-x-auto scrollbar-none space-x-2 px-1 w-full"
+				className="flex overflow-x-auto scrollbar-none space-x-2.5 px-1.5 py-3 w-full"
 				style={{ scrollbarWidth: "none" }}
 			>
 				{technologies.map((tech, i) => (

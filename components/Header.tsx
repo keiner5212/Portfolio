@@ -95,7 +95,7 @@ const Header = ({ lang, t }: HeaderProps) => {
 							K
 						</span>
 					</Link>
-					<div className="flex items-center gap-1.5">
+					<div className="flex items-center gap-2.5">
 						<ModeToggle />
 						<LanguageToggle />
 						<button

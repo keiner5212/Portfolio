@@ -47,7 +47,7 @@ export function ProjectCard({
 			className="group h-full"
 		>
 			<Card className="relative flex h-full flex-col overflow-hidden">
-				<div className="absolute top-2 right-2 sm:top-3 sm:right-3 z-20">
+				<div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-20">
 					<Tooltip>
 						<TooltipTrigger asChild>
 							<button
@@ -65,7 +65,7 @@ export function ProjectCard({
 					</Tooltip>
 				</div>
 
-				<CardHeader className="px-4 sm:px-6 pt-4 pb-3">
+				<CardHeader className="px-5 sm:px-7 pt-5 sm:pt-6 pb-4">
 					<CardTitle className="text-base sm:text-lg pr-16 sm:pr-20 font-semibold text-balance">
 						{project.title}
 					</CardTitle>
@@ -84,17 +84,17 @@ export function ProjectCard({
 					</button>
 				</CardHeader>
 
-				<CardContent className="mb-4 px-4 sm:px-6">
+				<CardContent className="mb-6 px-5 sm:px-7">
 					<TechChips
 						technologies={project.technologies}
 						projectIndex={index}
 					/>
-					<div className="overflow-hidden rounded-2xl relief-inset">
+					<div className="relative overflow-hidden rounded-2xl relief-inset after:pointer-events-none after:absolute after:inset-0 after:content-[''] after:rounded-2xl after:shadow-relief-inset">
 						<ProjectGallery images={project.images} title={project.title} />
 					</div>
 				</CardContent>
 
-				<div className="mt-auto px-4 sm:px-6 pb-4">
+				<div className="mt-auto px-5 sm:px-7 pb-6">
 					<ProjectLinks
 						github={project.github}
 						website={project.website}

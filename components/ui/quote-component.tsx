@@ -10,7 +10,7 @@ interface QuoteProps {
 
 export function QuoteCard({ text, author }: QuoteProps) {
 	return (
-		<div className="relative rounded-2xl relief-raised p-6 md:p-8 h-full min-h-[280px] flex flex-col justify-center">
+		<div className="relative rounded-2xl relief-raised p-7 md:p-9 h-full min-h-[280px] flex flex-col justify-center">
 			<QuoteIcon
 				aria-hidden
 				className="absolute -top-4 -left-4 size-14 text-foreground/10 transition-colors"

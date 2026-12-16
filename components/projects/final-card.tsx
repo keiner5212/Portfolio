@@ -17,12 +17,12 @@ export function FinalCard({ title, description, buttonText, href }: FinalCardPro
 	return (
 		<motion.div variants={fadeUp} className="h-full">
 			<Card className="relative flex h-full flex-col overflow-hidden p-0">
-				<CardHeader className="relative z-10 p-6 pb-3">
+				<CardHeader className="relative z-10 p-7 md:p-8 pb-4">
 					<CardTitle className="text-lg md:text-xl font-semibold text-balance">
 						{title}
 					</CardTitle>
 				</CardHeader>
-				<CardContent className="relative z-10 flex flex-1 flex-col items-center justify-center gap-6 p-6 pt-2 text-center">
+				<CardContent className="relative z-10 flex flex-1 flex-col items-center justify-center gap-8 p-7 md:p-8 pt-3 text-center">
 					<p className="text-sm text-muted-foreground text-pretty max-w-xs">
 						{description}
 					</p>
