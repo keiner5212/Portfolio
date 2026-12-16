@@ -165,24 +165,32 @@ export function stepField(state: FieldState, dt: number, pointer: PointerState):
             node.x = clamp(node.x, node.r, width - node.r);
             node.y = clamp(node.y, node.r, height - node.r);
             node.theta = rand(0, Math.PI * 2);
+            node.ix = 0;
+            node.iy = 0;
             node.scaleV -= 0.9;
         } else if (node.kind === BOUNCE) {
+            // A reflection mirrors the whole velocity: the direction angle and
+            // the impulse it carries
             if (node.x < node.r) {
                 node.x = node.r;
                 node.theta = Math.PI - node.theta;
+                node.ix = -node.ix;
                 node.scaleV -= 0.9;
             } else if (node.x > width - node.r) {
                 node.x = width - node.r;
                 node.theta = Math.PI - node.theta;
+                node.ix = -node.ix;
                 node.scaleV -= 0.9;
             }
             if (node.y < node.r) {
                 node.y = node.r;
                 node.theta = -node.theta;
+                node.iy = -node.iy;
                 node.scaleV -= 0.9;
             } else if (node.y > height - node.r) {
                 node.y = height - node.r;
                 node.theta = -node.theta;
+                node.iy = -node.iy;
                 node.scaleV -= 0.9;
             }
         } else {
