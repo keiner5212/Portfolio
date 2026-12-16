@@ -9,6 +9,7 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
 
 interface ProjectLinksProps {
     github: string[];
@@ -17,7 +18,9 @@ interface ProjectLinksProps {
     viewWebsite: string;
 }
 
-const LINK_CLASS = "w-full min-w-0 max-w-full sm:w-auto sm:max-w-[16rem] sm:flex-1 text-xs sm:text-sm";
+// Two links share the row; a lone link keeps the same cap and is centred
+const LINK_CLASS = "w-full min-w-0 max-w-full sm:w-auto sm:max-w-[16rem] sm:flex-1 text-xs [--btn-px:0.875rem]";
+const SINGLE_CLASS = "w-full min-w-0 max-w-[16rem] text-xs [--btn-px:0.875rem]";
 
 export function ProjectLinks({
     github,
@@ -25,12 +28,20 @@ export function ProjectLinks({
     viewGithub,
     viewWebsite,
 }: ProjectLinksProps) {
+    const single = (github.length > 0 ? 1 : 0) + (website ? 1 : 0) === 1;
+    const linkClass = single ? SINGLE_CLASS : LINK_CLASS;
+
     return (
-        <div className="flex flex-col sm:flex-row gap-3 w-full">
+        <div
+            className={cn(
+                "flex flex-col sm:flex-row gap-3 w-full",
+                single && "items-center justify-center",
+            )}
+        >
             {github.length > 1 ? (
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                        <Button variant="outline" className={LINK_CLASS}>
+                        <Button variant="outline" className={linkClass}>
                             <GithubIcon className="size-4" />
                             {viewGithub}
                             <ChevronDown className="size-3.5 opacity-60" />
@@ -55,12 +66,12 @@ export function ProjectLinks({
                     </DropdownMenuContent>
                 </DropdownMenu>
             ) : github[0]?.includes("priv") ? (
-                <Button variant="outline" disabled className={LINK_CLASS}>
+                <Button variant="outline" disabled className={linkClass}>
                     <GithubIcon className="size-4" />
                     (Private)
                 </Button>
             ) : (
-                <Button variant="outline" asChild className={LINK_CLASS}>
+                <Button variant="outline" asChild className={linkClass}>
                     <a href={github[0]} target="_blank" rel="noopener noreferrer">
                         <GithubIcon className="size-4" />
                         {viewGithub}
@@ -68,7 +79,7 @@ export function ProjectLinks({
                 </Button>
             )}
             {website && (
-                <Button variant="outline" asChild className={LINK_CLASS}>
+                <Button variant="outline" asChild className={linkClass}>
                     <a href={website} target="_blank" rel="noopener noreferrer">
                         <ExternalLink className="size-4" />
                         {viewWebsite}
