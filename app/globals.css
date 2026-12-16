@@ -39,34 +39,43 @@
 		--field-ink: 32 12% 26%;
 		--field-heat: 8 82% 48%;
 
-		/* Relief - the two shadows that carve a neumorphic surface */
-		--relief-light: 0 0% 100%;
-		--relief-dark: 32 14% 52%;
+		/* Relief: one light from the top-left. Both shadow colours derive
+		   from the surface they sit on (see the color-mix block below), so the
+		   pair stays symmetric on any fill. These are the fallbacks */
+		--relief-light: hsl(0 0% 100%);
+		--relief-dark: hsl(43 4% 68%);
+		--relief-dark-soft: hsl(43 4% 68% / 0.4);
+		--relief-light-soft: hsl(0 0% 100% / 0.45);
+		--surface-sunken: hsl(38 10% 85%);
 
-		/* Perspective: one depth vector for the whole app, anchored at the
-		   top-left corner, so every relief and the crystal walls agree */
-		--depth: 16px;
-		--depth-far: 9px;
+		/* Shadow geometry: offset first, then blur. The offset has to stay
+		   close to the blur, or the dark falloff reaches back across the
+		   surface and cancels the highlight, and the plate reads flat */
+		--relief-lift: 10px;
+		--relief-blur: 12px;
+		--relief-lift-far: 5px;
+		--relief-blur-far: 5px;
+
+		/* Room a plate needs on every side for its whole shadow ring */
+		--relief-margin: calc(var(--relief-lift) + 1.5 * var(--relief-blur));
+
+		--shadow-relief-raised:
+			calc(var(--relief-lift) * -1) calc(var(--relief-lift) * -1) var(--relief-blur) var(--relief-light),
+			var(--relief-lift) var(--relief-lift) var(--relief-blur) var(--relief-dark);
+		--shadow-relief-inset:
+			inset var(--relief-lift-far) var(--relief-lift-far) var(--relief-blur-far) var(--relief-dark),
+			inset calc(var(--relief-lift-far) * -1) calc(var(--relief-lift-far) * -1) var(--relief-blur-far) var(--relief-light);
+		--shadow-relief-flat:
+			calc(var(--relief-lift-far) * -1) calc(var(--relief-lift-far) * -1) var(--relief-blur-far) var(--relief-light),
+			var(--relief-lift-far) var(--relief-lift-far) var(--relief-blur-far) var(--relief-dark);
+
+		/* Crystal well: the frame raised from the wall and the glass sunk
+		   behind it, both sharp-cornered */
+		--crystal-frame: 14px;
+		--crystal-wall: 28px;
+		--crystal-sheen: rgb(255 255 255 / 0.2);
 
 		/* Surfaces */
-		--surface-1: 40 24% 92%;
-		--surface-2: 38 18% 89%;
-		--surface-3: 36 16% 86%;
-
-		/* Neumorphic relief presets, all derived from the perspective vector:
-		   a crisp rim on the lit edges plus the soft shadows of a thick plate */
-		--shadow-relief-raised:
-			inset 1px 1px 0 hsl(var(--relief-light) / 0.9),
-			var(--depth) var(--depth) 36px hsl(var(--relief-dark) / 0.42),
-			calc(var(--depth) * -0.5) calc(var(--depth) * -0.5) 26px hsl(var(--relief-light) / 0.6);
-		--shadow-relief-inset:
-			inset var(--depth-far) var(--depth-far) 18px hsl(var(--relief-dark) / 0.5),
-			inset calc(var(--depth-far) * -1) calc(var(--depth-far) * -1) 16px hsl(var(--relief-light) / 0.8),
-			inset 1px 1px 0 hsl(var(--relief-dark) / 0.22);
-		--shadow-relief-flat:
-			var(--depth-far) var(--depth-far) 18px hsl(var(--relief-dark) / 0.3),
-			calc(var(--depth-far) * -1) calc(var(--depth-far) * -1) 16px hsl(var(--relief-light) / 0.55),
-			inset 1px 1px 0 hsl(var(--relief-light) / 0.8);
 	}
 
 	.dark {
@@ -101,16 +110,37 @@
 		--field-ink: 38 14% 82%;
 		--field-heat: 8 88% 60%;
 
-		--relief-light: 34 10% 26%;
-		--relief-dark: 30 16% 3%;
+		--relief-light: hsl(36 3% 28%);
+		--relief-dark: hsl(30 16% 3%);
+		--relief-dark-soft: hsl(30 16% 3% / 0.4);
+		--relief-light-soft: hsl(36 3% 28% / 0.45);
+		--surface-sunken: hsl(30 11% 7%);
 
-		--brand-cyan: 190 90% 55%;
-		--brand-amber: 38 95% 60%;
-		--brand-violet: 255 90% 70%;
+		--crystal-sheen: rgb(255 255 255 / 0.06);
 
 		--surface-1: 30 8% 10%;
 		--surface-2: 32 8% 14%;
 		--surface-3: 32 7% 18%;
+	}
+}
+
+/* Shadows derived from the surface they sit on, as the reference renderer
+   does: highlight = base plus 78% of the way to white, shadow = base * 0.74.
+   Unlayered, so these win over the fallbacks inside the base layer */
+@supports (color: color-mix(in srgb, red, white)) {
+	:root {
+		--relief-light: color-mix(in srgb, hsl(var(--background)) 22%, white);
+		--relief-dark: color-mix(in srgb, hsl(var(--background)) 74%, black);
+		--relief-dark-soft: color-mix(in srgb, var(--relief-dark) 40%, transparent);
+		--relief-light-soft: color-mix(in srgb, var(--relief-light) 45%, transparent);
+		--surface-sunken: color-mix(in srgb, hsl(var(--background)) 92%, black);
+	}
+	.dark {
+		--relief-light: color-mix(in srgb, hsl(var(--background)) 80%, white);
+		--relief-dark: color-mix(in srgb, hsl(var(--background)) 32%, black);
+		--relief-dark-soft: color-mix(in srgb, var(--relief-dark) 40%, transparent);
+		--relief-light-soft: color-mix(in srgb, var(--relief-light) 45%, transparent);
+		--surface-sunken: color-mix(in srgb, hsl(var(--background)) 70%, black);
 	}
 }
 
@@ -193,13 +223,14 @@
 		background: hsl(var(--foreground));
 	}
 
-	/* Neumorphic primitives - one material, relief carved by two shadows */
+	/* Neumorphic primitives - one material, relief carved by two shadows.
+	   A well is the same material a step darker, like glass in shade */
 	.relief-raised {
 		background: hsl(var(--background));
 		box-shadow: var(--shadow-relief-raised);
 	}
 	.relief-inset {
-		background: hsl(var(--background));
+		background: var(--surface-sunken);
 		box-shadow: var(--shadow-relief-inset);
 	}
 	.relief-flat {
@@ -230,37 +261,44 @@
 		}
 	}
 
-	/* Crystal block: the inner walls of the well. CSS mitres every corner, so the
-	   top-left corner is where the perspective of the whole app comes from */
+	/* Crystal well: a frame raised from the wall, glass sunk behind it. The
+	   frame is the wall's own material, so only its shadows show it. Inside
+	   the opening the top and left walls face away from the light and the
+	   bottom and right walls catch it; every corner mitres at 45 degrees */
 	.hero-crystal {
+		padding: var(--crystal-frame);
+		background: hsl(var(--background));
+		box-shadow: var(--shadow-relief-raised);
+	}
+	.hero-crystal-well {
+		position: relative;
+		overflow: hidden;
+		background: var(--surface-sunken);
+	}
+	.hero-crystal-walls {
+		--w: var(--crystal-wall);
+		--shade: var(--relief-dark);
+		--shade-soft: var(--relief-dark-soft);
+		--glow: var(--relief-light);
+		--glow-soft: var(--relief-light-soft);
 		position: absolute;
 		inset: 0;
 		pointer-events: none;
-		border-radius: inherit;
+		background:
+			linear-gradient(135deg, var(--shade), var(--shade-soft) 45%, transparent) 0 0 / var(--w) var(--w) no-repeat,
+			linear-gradient(135deg, var(--shade) 50%, var(--glow) 50%) 100% 0 / var(--w) var(--w) no-repeat,
+			linear-gradient(135deg, var(--shade) 50%, var(--glow) 50%) 0 100% / var(--w) var(--w) no-repeat,
+			linear-gradient(315deg, var(--glow), var(--glow-soft) 45%, transparent) 100% 100% / var(--w) var(--w) no-repeat,
+			linear-gradient(180deg, var(--shade), var(--shade-soft) 45%, transparent) var(--w) 0 / calc(100% - 2 * var(--w)) var(--w) no-repeat,
+			linear-gradient(90deg, var(--shade), var(--shade-soft) 45%, transparent) 0 var(--w) / var(--w) calc(100% - 2 * var(--w)) no-repeat,
+			linear-gradient(0deg, var(--glow), var(--glow-soft) 45%, transparent) var(--w) 100% / calc(100% - 2 * var(--w)) var(--w) no-repeat,
+			linear-gradient(270deg, var(--glow), var(--glow-soft) 45%, transparent) 100% var(--w) / var(--w) calc(100% - 2 * var(--w)) no-repeat;
 	}
-	.hero-crystal::before {
-		content: "";
+	.hero-crystal-glass {
 		position: absolute;
 		inset: 0;
-		border-radius: inherit;
-		border-style: solid;
-		border-width: var(--depth) var(--depth-far) var(--depth-far) var(--depth);
-		border-color:
-			hsl(var(--relief-dark) / 0.42)
-			hsl(var(--relief-light) / 0.4)
-			hsl(var(--relief-light) / 0.4)
-			hsl(var(--relief-dark) / 0.42);
-	}
-	.hero-crystal::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		border-radius: inherit;
-		box-shadow:
-			inset 0 1px 0 hsl(var(--relief-light) / 0.7),
-			inset 0 -1px 0 hsl(var(--relief-dark) / 0.45),
-			inset 1px 0 0 hsl(var(--relief-light) / 0.3),
-			inset -1px 0 0 hsl(var(--relief-dark) / 0.3);
+		pointer-events: none;
+		background: linear-gradient(135deg, var(--crystal-sheen) 0%, transparent 42%);
 	}
 }
 

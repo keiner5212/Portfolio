@@ -20,55 +20,35 @@ const FALLBACK: Palette = {
     shadow: { r: 0.45, g: 0.42, b: 0.38 },
 };
 
-function hslToRgb(h: number, s: number, l: number): RGB {
-    const c = (1 - Math.abs(2 * l - 1)) * s;
-    const hp = ((((h % 360) + 360) % 360) / 60);
-    const x = c * (1 - Math.abs((hp % 2) - 1));
-    let r = 0;
-    let g = 0;
-    let b = 0;
-    if (hp < 1) {
-        r = c;
-        g = x;
-    } else if (hp < 2) {
-        r = x;
-        g = c;
-    } else if (hp < 3) {
-        g = c;
-        b = x;
-    } else if (hp < 4) {
-        g = x;
-        b = c;
-    } else if (hp < 5) {
-        r = x;
-        b = c;
-    } else {
-        r = c;
-        b = x;
-    }
-    const m = l - c / 2;
-    return { r: r + m, g: g + m, b: b + m };
-}
+const RGB_COLOR = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i;
+const SRGB_COLOR = /^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/i;
 
-function readHsl(name: string): RGB | null {
-    const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    if (!raw) return null;
-    const parts = raw.split(/\s+/);
-    if (parts.length < 3) return null;
-    const h = parseFloat(parts[0]);
-    const s = parseFloat(parts[1]) / 100;
-    const l = parseFloat(parts[2]) / 100;
-    if (Number.isNaN(h) || Number.isNaN(s) || Number.isNaN(l)) return null;
-    return hslToRgb(h, s, l);
+// A custom property comes back as written (hsl components, color-mix...), never
+// as a colour, so the value goes through a probe element and is read computed
+function resolveColor(css: string): RGB | null {
+    const probe = document.createElement("span");
+    probe.style.color = css;
+    document.documentElement.appendChild(probe);
+    const computed = getComputedStyle(probe).color;
+    probe.remove();
+    const srgb = RGB_COLOR.exec(computed);
+    const match = srgb ?? SRGB_COLOR.exec(computed);
+    if (!match) return null;
+    const scale = srgb ? 255 : 1;
+    return {
+        r: Number(match[1]) / scale,
+        g: Number(match[2]) / scale,
+        b: Number(match[3]) / scale,
+    };
 }
 
 export function readPalette(): Palette {
-    const ink = readHsl("--field-ink") ?? readHsl("--foreground");
+    const ink = resolveColor("hsl(var(--field-ink))") ?? resolveColor("hsl(var(--foreground))");
     if (!ink) return FALLBACK;
     return {
         ink,
-        heat: readHsl("--field-heat") ?? FALLBACK.heat,
-        shadow: readHsl("--relief-dark") ?? FALLBACK.shadow,
+        heat: resolveColor("hsl(var(--field-heat))") ?? FALLBACK.heat,
+        shadow: resolveColor("var(--relief-dark)") ?? FALLBACK.shadow,
     };
 }
 
