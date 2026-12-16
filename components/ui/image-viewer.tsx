@@ -55,7 +55,8 @@ export const ImageViewerDialog = ({
     const safeIndex = count > 0 ? ((index % count) + count) % count : 0;
     const src = images[safeIndex];
 
-    const frameRef = useRef<HTMLDivElement>(null);
+    // The dialog portal mounts a render late, so the stage is held in state
+    const [frameEl, setFrameEl] = useState<HTMLDivElement | null>(null);
     const imageRef = useRef<HTMLImageElement>(null);
     const pointers = useRef(new Map<number, Point>());
     const drag = useRef<{ start: Point; origin: Point; moved: boolean } | null>(null);
@@ -78,7 +79,7 @@ export const ImageViewerDialog = ({
     }, [safeIndex]);
 
     const clampOffset = (next: Point, atScale: number): Point => {
-        const box = frameRef.current?.getBoundingClientRect();
+        const box = frameEl?.getBoundingClientRect();
         if (!box) return next;
         return {
             x: clamp(next.x, (-box.width * (atScale - 1)) / 2, (box.width * (atScale - 1)) / 2),
@@ -88,7 +89,7 @@ export const ImageViewerDialog = ({
 
     // Keeps the frame point under the cursor fixed while the scale changes
     const zoomAround = (nextScale: number, client: Point) => {
-        const box = frameRef.current?.getBoundingClientRect();
+        const box = frameEl?.getBoundingClientRect();
         if (!box) return;
         const current = viewRef.current;
         const target = clamp(nextScale, MIN_SCALE, MAX_SCALE);
@@ -114,7 +115,7 @@ export const ImageViewerDialog = ({
     // The letterbox around an object-contain image belongs to the backdrop
     const isOnImage = (x: number, y: number) => {
         const image = imageRef.current;
-        const box = frameRef.current?.getBoundingClientRect();
+        const box = frameEl?.getBoundingClientRect();
         if (!image?.naturalWidth || !box) return true;
         const fit = Math.min(box.width / image.naturalWidth, box.height / image.naturalHeight);
         const current = viewRef.current;
@@ -229,13 +230,20 @@ export const ImageViewerDialog = ({
     };
 
     const frameCenter = (): Point => {
-        const box = frameRef.current?.getBoundingClientRect();
+        const box = frameEl?.getBoundingClientRect();
         return box ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : { x: 0, y: 0 };
     };
+
+    // The listeners subscribe once per open and read live handlers through a ref
+    const actions = useRef({ goTo, zoomAround, setView, frameCenter });
+    useEffect(() => {
+        actions.current = { goTo, zoomAround, setView, frameCenter };
+    });
 
     useEffect(() => {
         if (!open) return;
         const onKey = (event: KeyboardEvent) => {
+            const { goTo, zoomAround, setView, frameCenter } = actions.current;
             switch (event.key) {
                 case "ArrowRight":
                     goTo(1);
@@ -257,19 +265,22 @@ export const ImageViewerDialog = ({
         };
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);
-    });
+    }, [open]);
 
     useEffect(() => {
-        const frame = frameRef.current;
+        const frame = frameEl;
         if (!open || !frame) return;
         const onWheel = (event: WheelEvent) => {
             event.preventDefault();
             const factor = event.deltaY < 0 ? 1.15 : 1 / 1.15;
-            zoomAround(viewRef.current.scale * factor, { x: event.clientX, y: event.clientY });
+            actions.current.zoomAround(viewRef.current.scale * factor, {
+                x: event.clientX,
+                y: event.clientY,
+            });
         };
         frame.addEventListener("wheel", onWheel, { passive: false });
         return () => frame.removeEventListener("wheel", onWheel);
-    });
+    }, [open, frameEl]);
 
     if (!open || !src) return null;
 
@@ -287,7 +298,7 @@ export const ImageViewerDialog = ({
 
                 {/* Stage: a tap on the image zooms, a tap on the letterbox closes, a swipe changes slide */}
                 <div
-                    ref={frameRef}
+                    ref={setFrameEl}
                     className={cn(
                         "relative h-[85vh] w-[90vw] max-w-[1400px] touch-none select-none",
                         isZoomed ? (dragging ? "cursor-grabbing" : "cursor-grab") : "cursor-zoom-in",
