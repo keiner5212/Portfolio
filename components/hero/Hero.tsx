@@ -45,94 +45,87 @@ const Hero = ({ t }: { t: HeroTranslation }) => {
         <section className="bg-background pt-6 md:pt-8">
             {/* Crystal well flush with the wall: the opening runs edge to edge */}
             <div className="hero-crystal">
-                {/* Glass at the back of the well, filled by the points field */}
-                <div className="hero-crystal-glass">
-                    <HeroField theme={mounted ? effectiveTheme : "light"} />
-                </div>
+                {/* Real 3D scene: the glass at the back of the well, the far walls in depth */}
+                <div className="hero-crystal-scene">
+                    <div className="hero-crystal-glass">
+                        {/* Points field: WebGPU with a Canvas 2D fallback, lazy loaded and faded in */}
+                        <HeroField theme={mounted ? effectiveTheme : "light"} />
+                        <div aria-hidden className="hero-crystal-sheen" />
 
-                {/* Far walls in perspective, the glass edge, the lip shadow, the sheen */}
-                <div aria-hidden className="hero-crystal-walls">
-                    <span className="well-top" />
-                    <span className="well-left" />
-                    <span className="well-edge-top" />
-                    <span className="well-edge-left" />
-                    <span className="well-shade-top" />
-                    <span className="well-shade-left" />
-                </div>
-                <div aria-hidden className="hero-crystal-sheen" />
-
-                <div className="relative z-10 pb-12 pr-10 pl-[calc(var(--well-left)+2.5rem)] pt-[calc(var(--well-top)+var(--well-drop)+2.5rem)] md:pb-16 md:pr-16 md:pl-[calc(var(--well-left)+3.5rem)] md:pt-[calc(var(--well-top)+var(--well-drop)+3.5rem)]">
-                    <div className="flex flex-col items-center text-center md:flex-row md:justify-center md:items-center md:gap-10 md:text-left">
-                        {/* Profile picture — appears first */}
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.85 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.55, delay: 0, ease: EASE.outExpo }}
-                            className="relative mb-6 md:mb-0 shrink-0"
-                        >
-                            <Image
-                                src="/profile.webp"
-                                alt="Keiner José Alvarado"
-                                width={112}
-                                height={112}
-                                priority
-                                className="size-[112px] rounded-full object-cover relief-raised"
-                            />
-                        </motion.div>
-
-                        {/* Text block */}
-                        <div className="flex flex-col items-center md:items-start max-w-2xl">
-                            {/* Name — slightly after pic */}
-                            <motion.h1
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.6, delay: 0.18, ease: EASE.outExpo }}
-                                className="font-heading font-bold text-balance text-4xl sm:text-5xl md:text-6xl tracking-tight"
-                            >
-                                {t.title}
-                            </motion.h1>
-
-                            {/* Subtitle row — noticeably after name */}
-                            <motion.div
-                                initial={{ opacity: 0, y: 16 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.55, delay: 0.35, ease: EASE.outExpo }}
-                                className="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-3 text-base md:text-xl text-muted-foreground"
-                            >
-                                <span className="transition-all duration-300 hover:text-foreground">
-                                    {t.subtitle}
-                                </span>
-                                <span className="text-muted-foreground/50">•</span>
-                                <span className="transition-all duration-300 hover:text-foreground">
-                                    {t.country}
-                                </span>
-                                <span className="text-muted-foreground/50">•</span>
-                                <span className="transition-all duration-300 hover:text-foreground">
-                                    {calculateAge(t.birth)} {t.yo}
-                                </span>
-                            </motion.div>
-
-                            {/* CTA + socials — last to arrive */}
-                            <motion.div
-                                initial={{ opacity: 0, y: 16 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.55, delay: 0.5, ease: EASE.outExpo }}
-                                className="mt-8 flex flex-row flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-5"
-                            >
-                                <Button
-                                    asChild
-                                    size="default"
-                                    className="group"
+                        <div className="relative z-10 pb-12 pl-10 pr-10 pt-11 md:pb-16 md:pr-16 md:pt-12">
+                            <div className="flex flex-col items-center text-center md:flex-row md:justify-center md:items-center md:gap-10 md:text-left">
+                                {/* Profile picture — appears first */}
+                                <motion.div
+                                    initial={{ opacity: 0, scale: 0.85 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    transition={{ duration: 0.55, delay: 0, ease: EASE.outExpo }}
+                                    className="relative mb-6 md:mb-0 shrink-0"
                                 >
-                                    <a href="#contact" className="inline-flex items-center gap-2">
-                                        {t.cta}
-                                        <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                                    </a>
-                                </Button>
-                                <SocialLinks />
-                            </motion.div>
+                                    <Image
+                                        src="/profile.webp"
+                                        alt="Keiner José Alvarado"
+                                        width={112}
+                                        height={112}
+                                        priority
+                                        className="size-[112px] rounded-full object-cover relief-raised"
+                                    />
+                                </motion.div>
+
+                                {/* Text block */}
+                                <div className="flex flex-col items-center md:items-start max-w-2xl">
+                                    {/* Name — slightly after pic */}
+                                    <motion.h1
+                                        initial={{ opacity: 0, y: 20 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ duration: 0.6, delay: 0.18, ease: EASE.outExpo }}
+                                        className="font-heading font-bold text-balance text-4xl sm:text-5xl md:text-6xl tracking-tight"
+                                    >
+                                        {t.title}
+                                    </motion.h1>
+
+                                    {/* Subtitle row — noticeably after name */}
+                                    <motion.div
+                                        initial={{ opacity: 0, y: 16 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ duration: 0.55, delay: 0.35, ease: EASE.outExpo }}
+                                        className="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-3 text-base md:text-xl text-muted-foreground"
+                                    >
+                                        <span className="transition-all duration-300 hover:text-foreground">
+                                            {t.subtitle}
+                                        </span>
+                                        <span className="text-muted-foreground/50">•</span>
+                                        <span className="transition-all duration-300 hover:text-foreground">
+                                            {t.country}
+                                        </span>
+                                        <span className="text-muted-foreground/50">•</span>
+                                        <span className="transition-all duration-300 hover:text-foreground">
+                                            {calculateAge(t.birth)} {t.yo}
+                                        </span>
+                                    </motion.div>
+
+                                    {/* CTA + socials — last to arrive */}
+                                    <motion.div
+                                        initial={{ opacity: 0, y: 16 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ duration: 0.55, delay: 0.5, ease: EASE.outExpo }}
+                                        className="mt-8 flex flex-row flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-5"
+                                    >
+                                        <Button asChild size="default" className="group">
+                                            <a href="#contact" className="inline-flex items-center gap-2">
+                                                {t.cta}
+                                                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                                            </a>
+                                        </Button>
+                                        <SocialLinks />
+                                    </motion.div>
+                                </div>
+                            </div>
                         </div>
                     </div>
+
+                    {/* Far walls of the well: planes rotated into depth */}
+                    <div aria-hidden className="well-top" />
+                    <div aria-hidden className="well-left" />
                 </div>
             </div>
         </section>
