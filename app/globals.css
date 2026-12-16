@@ -4,33 +4,34 @@
 
 @layer base {
 	:root {
-		/* Aged paper object: warm bone surfaces and warm ink, never pure white or black */
-		--background: 40 24% 92%;
+		/* Aged paper object: warm bone surfaces and warm ink, never pure white or black.
+		   The base stops short of white so the lit edge of a plate has somewhere to go */
+		--background: 40 24% 89%;
 		--foreground: 32 12% 20%;
 
-		--card: 42 30% 96%;
+		--card: 40 24% 89%;
 		--card-foreground: 32 12% 20%;
-		--popover: 42 30% 96%;
+		--popover: 40 24% 89%;
 		--popover-foreground: 32 12% 20%;
 
 		/* PRIMARY - electric blue, used only by the current UI chrome */
 		--primary: 220 95% 50%;
 		--primary-foreground: 210 40% 98%;
 
-		--secondary: 38 16% 87%;
+		--secondary: 38 16% 84%;
 		--secondary-foreground: 32 12% 20%;
 
-		--muted: 38 14% 85%;
-		--muted-foreground: 32 8% 40%;
+		--muted: 38 14% 82%;
+		--muted-foreground: 32 8% 38%;
 
-		--accent: 36 18% 89%;
+		--accent: 36 18% 86%;
 		--accent-foreground: 32 12% 20%;
 
 		--destructive: 6 78% 46%;
 		--destructive-foreground: 0 0% 98%;
 
-		--border: 36 14% 81%;
-		--input: 36 14% 81%;
+		--border: 36 14% 78%;
+		--input: 36 14% 78%;
 		--ring: 220 95% 50%;
 
 		--radius: 1.5rem;
@@ -39,66 +40,36 @@
 		--field-ink: 32 12% 26%;
 		--field-heat: 8 82% 48%;
 
-		/* Relief: one light from the top-left. Both shadow colours derive
-		   from the surface they sit on (see the color-mix block below), so the
-		   pair stays symmetric on any fill. These are the fallbacks */
-		--relief-light: hsl(0 0% 100%);
-		--relief-dark: hsl(43 4% 68%);
-		--relief-dark-85: hsl(43 4% 68% / 0.85);
-		--relief-dark-60: hsl(43 4% 68% / 0.6);
-		--relief-dark-35: hsl(43 4% 68% / 0.35);
-		--relief-dark-25: hsl(43 4% 68% / 0.25);
-		--relief-light-90: hsl(0 0% 100% / 0.9);
-		--relief-light-70: hsl(0 0% 100% / 0.7);
-		--relief-light-45: hsl(0 0% 100% / 0.45);
-		--well-wall: hsl(40 12% 82%);
-		--well-deep: hsl(38 12% 60%);
-		--surface-sunken: hsl(38 10% 85%);
+		/* Relief: one light from the top-left, painted the way the reference
+		   renderer does: two solid colours (base plus 78% of the way to white,
+		   base x 0.74), each through a tight Gaussian of the plate's own
+		   silhouette. That puts the full step right at the edge, which is what
+		   reads as extruded instead of floating. CSS blur is two sigmas, so
+		   10px is sigma 5. These are the fallbacks; the color-mix block
+		   derives them from --background */
+		--relief-light: hsl(45 33% 97%);
+		--relief-dark: hsl(36 6% 66%);
+		--surface-sunken: hsl(39 14% 85%);
 
-		/* Shadow geometry after Material's elevation table: a tight contact
-		   shadow, a key shadow whose blur sits near 1.5x its offset, and a
-		   wide faint ambient one. CSS blur is two sigmas, so 10px is sigma 5 */
-		--relief-lift: 6px;
+		/* Plate geometry: depth first, blur near 1.25x depth, so the band is
+		   at 95% at the edge and gone within 23px */
+		--relief-lift: 8px;
 		--relief-blur: 10px;
-		--relief-ambient: 18px;
-		--relief-lift-far: 3px;
+		--relief-lift-far: 4px;
 		--relief-blur-far: 5px;
-		--relief-ambient-far: 10px;
 
 		/* Room a plate needs on every side for its whole shadow ring */
-		--relief-margin: calc(1.5 * var(--relief-ambient) + 1px);
+		--relief-margin: calc(var(--relief-lift) + 1.5 * var(--relief-blur));
 
-		/* Painted first means on top: the light pair leads so the dark ambient
-		   never buries the lit edge */
 		--shadow-relief-raised:
-			calc(var(--relief-lift) * -1) calc(var(--relief-lift) * -1) var(--relief-blur) var(--relief-light-90),
-			-1px -1px 12px var(--relief-light-45),
-			2px 2px 3px var(--relief-dark-85),
-			var(--relief-lift) var(--relief-lift) var(--relief-blur) var(--relief-dark-60),
-			1px 1px var(--relief-ambient) var(--relief-dark-35);
+			calc(var(--relief-lift) * -1) calc(var(--relief-lift) * -1) var(--relief-blur) var(--relief-light),
+			var(--relief-lift) var(--relief-lift) var(--relief-blur) var(--relief-dark);
 		--shadow-relief-inset:
-			inset 2px 2px 3px var(--relief-dark-85),
-			inset var(--relief-lift-far) var(--relief-lift-far) var(--relief-blur-far) var(--relief-dark-60),
-			inset -2px -2px 3px var(--relief-light-90),
-			inset calc(var(--relief-lift-far) * -2) calc(var(--relief-lift-far) * -2) calc(var(--relief-blur-far) + 1px) var(--relief-light-45),
-			inset 0 0 var(--relief-ambient-far) var(--relief-dark-25);
+			inset var(--relief-lift-far) var(--relief-lift-far) var(--relief-blur-far) var(--relief-dark),
+			inset calc(var(--relief-lift-far) * -1) calc(var(--relief-lift-far) * -1) var(--relief-blur-far) var(--relief-light);
 		--shadow-relief-flat:
-			calc(var(--relief-lift-far) * -1) calc(var(--relief-lift-far) * -1) var(--relief-blur-far) var(--relief-light-90),
-			0 0 8px var(--relief-light-45),
-			1px 1px 2px var(--relief-dark-85),
-			var(--relief-lift-far) var(--relief-lift-far) var(--relief-blur-far) var(--relief-dark-60),
-			0 0 var(--relief-ambient-far) var(--relief-dark-35);
-
-		/* Crystal well: a hole in the wall with the glass at its back, built
-		   as real CSS 3D. The scene is seen from beyond the opening's
-		   bottom-right corner, so the far walls (top and left) stay visible
-		   and the near lip hides the glass edges. --well-band is the share
-		   of the width the left wall covers: depth / (perspective + depth) */
-		--well-p: 1400px;
-		--well-depth: 72px;
-		--well-band: 0.049;
-		--crystal-sheen: rgb(255 255 255 / 0.18);
-		--crystal-sheen-soft: rgb(255 255 255 / 0.08);
+			calc(var(--relief-lift-far) * -1) calc(var(--relief-lift-far) * -1) var(--relief-blur-far) var(--relief-light),
+			var(--relief-lift-far) var(--relief-lift-far) var(--relief-blur-far) var(--relief-dark);
 
 		/* Push button: a dark seat behind a cap lit from the top-left, with
 		   rims of shade and light inside it. The recipe fixes the alphas */
@@ -107,87 +78,72 @@
 		--btn-cap-lo: 38 14% 76%;
 
 		/* Surfaces */
-		--surface-1: 40 24% 92%;
-		--surface-2: 38 18% 89%;
+		--surface-1: 40 24% 89%;
+		--surface-2: 38 18% 86%;
 	}
 
 	.dark {
-		/* The same object with the lights off: warm charcoal, warm off-white ink */
-		--background: 30 8% 10%;
+		/* The same object with the lights off. Dark mode is a second
+		   calibration, not inverted values: the base lifts off black so the
+		   shadow has room, the shadow gets heavier and the highlight weaker */
+		--background: 30 10% 15%;
 		--foreground: 38 14% 88%;
 
-		--card: 32 8% 14%;
+		--card: 30 10% 15%;
 		--card-foreground: 38 14% 88%;
-		--popover: 32 8% 14%;
+		--popover: 30 10% 15%;
 		--popover-foreground: 38 14% 88%;
 
 		--primary: 220 95% 62%;
 		--primary-foreground: 222 47% 8%;
 
-		--secondary: 32 7% 18%;
+		--secondary: 32 7% 21%;
 		--secondary-foreground: 38 14% 88%;
 
-		--muted: 32 6% 16%;
-		--muted-foreground: 36 10% 64%;
+		--muted: 32 6% 20%;
+		--muted-foreground: 36 10% 66%;
 
-		--accent: 32 8% 18%;
+		--accent: 32 8% 21%;
 		--accent-foreground: 38 14% 88%;
 
 		--destructive: 6 80% 58%;
 		--destructive-foreground: 0 0% 98%;
 
-		--border: 32 7% 20%;
-		--input: 32 7% 20%;
+		--border: 32 7% 24%;
+		--input: 32 7% 24%;
 		--ring: 220 95% 62%;
 
 		--field-ink: 38 14% 82%;
 		--field-heat: 8 88% 60%;
 
-		--relief-light: hsl(36 3% 28%);
-		--relief-dark: hsl(30 16% 3%);
-		--relief-dark-85: hsl(30 16% 3% / 0.85);
-		--relief-dark-60: hsl(30 16% 3% / 0.6);
-		--relief-dark-35: hsl(30 16% 3% / 0.35);
-		--relief-dark-25: hsl(30 16% 3% / 0.25);
-		--relief-light-90: hsl(36 3% 28% / 0.9);
-		--relief-light-70: hsl(36 3% 28% / 0.7);
-		--relief-light-45: hsl(36 3% 28% / 0.45);
-		--well-wall: hsl(32 10% 15%);
-		--well-deep: hsl(30 14% 4%);
-		--surface-sunken: hsl(30 11% 7%);
-
-		--crystal-sheen: rgb(255 255 255 / 0.07);
-		--crystal-sheen-soft: rgb(255 255 255 / 0.035);
+		--relief-light: hsl(30 5% 27%);
+		--relief-dark: hsl(30 11% 7%);
+		--surface-sunken: hsl(30 10% 11%);
 
 		--btn-shade: 0 0% 0%;
-		--btn-cap-hi: 34 8% 24%;
-		--btn-cap-lo: 30 8% 10%;
+		--btn-cap-hi: 34 8% 31%;
+		--btn-cap-lo: 30 9% 17%;
 
-		--surface-1: 30 8% 10%;
-		--surface-2: 32 8% 14%;
+		--surface-1: 30 10% 15%;
+		--surface-2: 30 9% 12%;
 	}
 }
 
 /* Shadows derived from the surface they sit on, as the reference renderer
-   does: highlight = base plus 78% of the way to white, shadow = base * 0.74.
-   Unlayered, so these win over the fallbacks inside the base layer */
+   does: light mode highlight = base plus 78% of the way to white, shadow =
+   base x 0.74. Dark mode is recalibrated rather than inverted: 55% black for
+   the shadow, 14% white for the highlight, or the plates read as a grey
+   smear. Unlayered, so these win over the fallbacks inside the base layer */
 @supports (color: color-mix(in srgb, red, white)) {
 	:root {
 		--relief-light: color-mix(in srgb, hsl(var(--background)) 22%, white);
 		--relief-dark: color-mix(in srgb, hsl(var(--background)) 74%, black);
-		--relief-dark-85: color-mix(in srgb, var(--relief-dark) 85%, transparent);
-		--relief-dark-60: color-mix(in srgb, var(--relief-dark) 60%, transparent);
-		--relief-dark-35: color-mix(in srgb, var(--relief-dark) 35%, transparent);
-		--relief-dark-25: color-mix(in srgb, var(--relief-dark) 25%, transparent);
-		--relief-light-90: color-mix(in srgb, var(--relief-light) 90%, transparent);
-		--relief-light-70: color-mix(in srgb, var(--relief-light) 70%, transparent);
-		--relief-light-45: color-mix(in srgb, var(--relief-light) 45%, transparent);
-		--surface-sunken: color-mix(in srgb, hsl(var(--background)) 92%, black);
+		--surface-sunken: color-mix(in srgb, hsl(var(--background)) 95%, black);
 	}
 	.dark {
-		--relief-light: color-mix(in srgb, hsl(var(--background)) 80%, white);
-		--relief-dark: color-mix(in srgb, hsl(var(--background)) 32%, black);
-		--surface-sunken: color-mix(in srgb, hsl(var(--background)) 70%, black);
+		--relief-light: color-mix(in srgb, hsl(var(--background)) 86%, white);
+		--relief-dark: color-mix(in srgb, hsl(var(--background)) 45%, black);
+		--surface-sunken: color-mix(in srgb, hsl(var(--background)) 82%, black);
 	}
 }
 
@@ -287,18 +243,17 @@
 
 	/* Groove: a channel carved into the wall (the timeline). Its left inner
 	   wall faces away from the light and its right one catches it, so the
-	   floor runs from dark to lit and only the right lip is bright. The
-	   same stack turned a quarter for a horizontal channel */
+	   floor runs from the shadow colour to the lit one. The same stack turned
+	   a quarter for a horizontal channel */
 	.groove {
 		border-radius: 999vw;
-		background: linear-gradient(90deg, var(--well-deep) 0%, var(--surface-sunken) 55%, var(--relief-light-45) 100%);
+		background: linear-gradient(90deg, var(--relief-dark), var(--surface-sunken) 60%, var(--relief-light) 100%);
 		box-shadow:
-			inset 1px 1px 2px var(--relief-dark-85),
-			inset -1px -1px 1px var(--relief-light-90),
-			inset 0 0 5px var(--relief-dark-25);
+			inset 2px 2px 2px var(--relief-dark),
+			inset -2px -2px 2px var(--relief-light);
 	}
 	.groove-x {
-		background: linear-gradient(180deg, var(--well-deep) 0%, var(--surface-sunken) 55%, var(--relief-light-45) 100%);
+		background: linear-gradient(180deg, var(--relief-dark), var(--surface-sunken) 60%, var(--relief-light) 100%);
 	}
 
 	/* Push button, ported from the reference recipe and kept in em so it
@@ -342,7 +297,8 @@
 			0 0.01em 0.01em -0.01em hsl(var(--btn-shade) / 0.5),
 			0.15em 0.3em 0.1em -0.01em hsl(var(--btn-shade) / 0.25);
 	}
-	.btn:hover .btn-outer {
+	.btn:hover .btn-outer,
+	.btn[data-pressed="true"] .btn-outer {
 		box-shadow:
 			0 0 0 0 hsl(var(--btn-shade)),
 			0 0 0 0 hsl(var(--btn-shade) / 0.5),
@@ -377,7 +333,8 @@
 			0.12em 0.12em 0.12em inset hsl(0 0% 100% / 0.25),
 			-0.075em -0.25em 0.25em 0.1em inset hsl(var(--btn-shade) / 0.25);
 	}
-	.btn:hover .btn-inner {
+	.btn:hover .btn-inner,
+	.btn[data-pressed="true"] .btn-inner {
 		clip-path: inset(clamp(1px, 0.0625em, 2px) round 999vw);
 		box-shadow:
 			0.1em 0.15em 0.05em 0 inset hsl(var(--btn-shade) / 0.75),
@@ -388,7 +345,8 @@
 			0.12em 0.12em 0.12em inset hsl(0 0% 100% / 0.25),
 			-0.075em -0.12em 0.2em 0.1em inset hsl(var(--btn-shade) / 0.25);
 	}
-	.btn:active .btn-inner {
+	.btn:active .btn-inner,
+	.btn[data-pressed="true"] .btn-inner {
 		transform: scale(0.975);
 	}
 	/* A disabled control dims its cap alone; the seat would show through it */
@@ -427,74 +385,6 @@
 			transition: none;
 			transform: none;
 		}
-	}
-
-	/* Crystal well, built as real CSS 3D so the browser draws the depth.
-	   The scene owns perspective and preserve-3d (never overflow, filter or
-	   opacity here: those flatten it). The glass sits at the back of the
-	   well and the perspective scales it; the top and left walls are planes
-	   rotated into depth, so their trapezoids, foreshortened gradients and
-	   mitred corner all come from the projection; the near lip hides the
-	   glass edges at the bottom and right, which is the occlusion cue. The
-	   light stays top-left: the visible wall faces look down and right, so
-	   they are unlit, the lip casts its shadow onto the glass, and only the
-	   near lip edge catches light on the wall face */
-	.hero-crystal {
-		position: relative;
-		overflow: hidden;
-		background: var(--surface-sunken);
-		box-shadow:
-			1px 0 0 var(--relief-light-70),
-			0 1px 0 var(--relief-light-70);
-	}
-	.hero-crystal-scene {
-		position: relative;
-		perspective: var(--well-p);
-		perspective-origin: 120% 200%;
-		transform-style: preserve-3d;
-	}
-	.hero-crystal-glass {
-		position: relative;
-		transform: translateZ(calc(var(--well-depth) * -1));
-		background: var(--surface-sunken);
-		box-shadow:
-			inset 2px 2px 3px var(--relief-dark-85),
-			inset 16px 16px 28px -8px var(--relief-dark-60),
-			inset -1px -1px 0 var(--relief-light-70);
-	}
-	.well-top,
-	.well-left {
-		position: absolute;
-		top: 0;
-		left: 0;
-		backface-visibility: hidden;
-	}
-	.well-top {
-		width: 100%;
-		height: var(--well-depth);
-		transform-origin: 0 0;
-		transform: rotateX(-90deg);
-		background:
-			linear-gradient(90deg, var(--well-deep) 0, transparent 28px),
-			linear-gradient(180deg, var(--well-wall), var(--well-deep));
-	}
-	.well-left {
-		width: var(--well-depth);
-		height: 100%;
-		transform-origin: 0 0;
-		transform: rotateY(90deg);
-		background:
-			linear-gradient(180deg, var(--well-deep) 0, transparent 28px),
-			linear-gradient(90deg, var(--well-wall), var(--well-deep));
-	}
-	.hero-crystal-sheen {
-		position: absolute;
-		inset: 0;
-		pointer-events: none;
-		background:
-			linear-gradient(45deg, transparent 17%, var(--crystal-sheen) 23%, transparent 29%),
-			linear-gradient(45deg, transparent 36%, var(--crystal-sheen-soft) 40%, transparent 45%),
-			linear-gradient(135deg, var(--crystal-sheen-soft) 0%, transparent 46%);
 	}
 }
 
