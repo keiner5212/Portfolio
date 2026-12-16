@@ -221,7 +221,7 @@ export const translations = {
 					technologies: ["JavaScript", "Pixi.js"],
 					github: ["https://github.com/keiner5212/educative-game"],
 					website: "https://educative-game.vercel.app/",
-					images: ["/assets/educative-game/1.webp", "/assets/educative-game/2.webp", "/assets/educative-game/3.webp", "/assets/educative-game/4.webp", "/assets/educative-game/5.webp", "/assets/educative-game/6.webp"]
+					images: ["/assets/educative-game/1.webp", "/assets/educative-game/2.webp", "/assets/educative-game/3.webp", "/assets/educative-game/4.webp", "/assets/educative-game/5.webp", "/assets/educative-game/6.webp", "/assets/educative-game/7.webp", "/assets/educative-game/8.webp", "/assets/educative-game/9.webp"]
 				},
 				{
 					title: "Sorting algorithms and data structures",
@@ -229,13 +229,6 @@ export const translations = {
 					technologies: ["JavaScript", "TypeScript", "Python", "Go", "C++", "Java"],
 					github: ["https://github.com/keiner5212/sorting-methods", "https://github.com/keiner5212/data-structures"],
 					images: ["/assets/sorting-methods/1.webp", "/assets/data-structures/1.webp"]
-				},
-				{
-					title: "Auth Service",
-					description: "Auth-Service is a robust and scalable server that provides all the functionality required for user authentication and management in modern applications. It offers user creation and management, secure login, two-factor authentication (2FA), sending emails and WhatsApp messages, JWT token generation, and security auditing. Designed to be easy to integrate through a well-documented RESTful API, Auth-Service ensures security, scalability, and customization, allowing developers to implement reliable authentication systems while focusing on the business logic of their applications.",
-					technologies: ["Express", "TypeScript", "JWT", "PostgreSQL", "Redis", "Docker"],
-					github: ["https://github.com/keiner5212/Auth-Service"],
-					images: ["/assets/backend-rep.webp"]
 				},
 			]
 		},
@@ -472,7 +465,7 @@ export const translations = {
 					technologies: ["JavaScript", "Pixi.js"],
 					github: ["https://github.com/keiner5212/educative-game"],
 					website: "https://educative-game.vercel.app/",
-					images: ["/assets/educative-game/1.webp", "/assets/educative-game/2.webp", "/assets/educative-game/3.webp", "/assets/educative-game/4.webp", "/assets/educative-game/5.webp", "/assets/educative-game/6.webp"]
+					images: ["/assets/educative-game/1.webp", "/assets/educative-game/2.webp", "/assets/educative-game/3.webp", "/assets/educative-game/4.webp", "/assets/educative-game/5.webp", "/assets/educative-game/6.webp", "/assets/educative-game/7.webp", "/assets/educative-game/8.webp", "/assets/educative-game/9.webp"]
 				},
 				{
 					title: "Algoritmos de ordenamiento y estructuras de datos",
@@ -480,13 +473,6 @@ export const translations = {
 					technologies: ["JavaScript", "TypeScript", "Python", "Go", "C++", "Java"],
 					github: ["https://github.com/keiner5212/sorting-methods", "https://github.com/keiner5212/data-structures"],
 					images: ["/assets/sorting-methods/1.webp", "/assets/data-structures/1.webp"]
-				},
-				{
-					title: "Auth Service",
-					description: "Auth-Service es un servidor robusto y escalable que proporciona toda la funcionalidad necesaria para la autenticación y gestión de usuarios en aplicaciones modernas. Ofrece creación y gestión de usuarios, inicio de sesión seguro, autenticación de dos factores (2FA), envío de correos electrónicos y mensajes de WhatsApp, generación de tokens JWT y auditoría de seguridad. Diseñado para ser fácil de integrar a través de una API RESTful bien documentada, Auth-Service garantiza seguridad, escalabilidad y personalización, lo que permite a los desarrolladores implementar sistemas de autenticación confiables mientras se concentran en la lógica comercial de sus aplicaciones.",
-					technologies: ["Express", "TypeScript", "JWT", "PostgreSQL", "Redis", "Docker"],
-					github: ["https://github.com/keiner5212/Auth-Service"],
-					images: ["/assets/backend-rep.webp"]
 				},
 			]
 		},
