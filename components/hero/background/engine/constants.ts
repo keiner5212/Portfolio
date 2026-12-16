@@ -36,7 +36,6 @@ export const FIELD = {
     snapForce: 150,
     snapDecay: 9,
     stressDecay: 2.4,
-    fadeSpeed: 3,
     pulseSpeed: 0.32,
     pulseSize: 1.6,
     pulseAlpha: 1.4,
@@ -54,9 +53,6 @@ export const FIELD = {
     trailSamples: 14,
     trailInterval: 0.05,
     trailAlpha: 0.4,
-
-    teleportMinDelay: 3,
-    teleportMaxDelay: 8,
 
     shockwaveSpeed: 520,
     shockwaveBand: 90,

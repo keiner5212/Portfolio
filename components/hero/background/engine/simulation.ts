@@ -1,9 +1,7 @@
 import { FIELD } from "./constants";
 import {
-    BOUNCE,
     HEAT_BASE,
     HEAT_STRESS,
-    TELEPORT,
     FieldNode,
     LinkList,
     ParticlePool,
@@ -52,8 +50,6 @@ export function createField(width: number, height: number, mobile: boolean): Fie
         node.twinkleRate = rand(FIELD.twinkleRateMin, FIELD.twinkleRateMax);
         node.twinklePhase = rand(0, Math.PI * 2);
         node.baseAlpha = rand(FIELD.baseAlphaMin, FIELD.baseAlphaMax);
-        node.kind = Math.random() < 0.5 ? BOUNCE : TELEPORT;
-        node.teleportAt = rand(FIELD.teleportMinDelay, FIELD.teleportMaxDelay);
         nodes.push(node);
     }
 
@@ -72,22 +68,6 @@ export function createField(width: number, height: number, mobile: boolean): Fie
         emitAccumulator: 0,
         mobile,
     };
-}
-
-function moveToOppositeSide(node: FieldNode, index: number, state: FieldState): void {
-    const n = state.nodes.length;
-    for (let j = 0; j < n; j++) {
-        state.bonds[index * n + j] = 0;
-        state.bonds[j * n + index] = 0;
-        state.snapped[index * n + j] = 0;
-        state.snapped[j * n + index] = 0;
-    }
-
-    node.x = clamp(state.width - node.x, node.r, state.width - node.r);
-    node.y = clamp(state.height - node.y, node.r, state.height - node.r);
-    node.trailLen = 0;
-    node.theta = rand(0, Math.PI * 2);
-    node.teleportAt = state.time + rand(FIELD.teleportMinDelay, FIELD.teleportMaxDelay);
 }
 
 export function stepField(state: FieldState, dt: number, pointer: PointerState): void {
@@ -170,43 +150,27 @@ export function stepField(state: FieldState, dt: number, pointer: PointerState):
             node.baseAlpha *
             (1 -
                 FIELD.twinkleDepth +
-                FIELD.twinkleDepth * Math.sin(time * node.twinkleRate + node.twinklePhase)) *
-            node.fade;
+                FIELD.twinkleDepth * Math.sin(time * node.twinkleRate + node.twinklePhase));
 
-        if (node.kind === BOUNCE) {
-            if (node.x < node.r) {
-                node.x = node.r;
-                node.theta = Math.PI - node.theta;
-                node.scaleV -= 0.9;
-            } else if (node.x > width - node.r) {
-                node.x = width - node.r;
-                node.theta = Math.PI - node.theta;
-                node.scaleV -= 0.9;
-            }
-            if (node.y < node.r) {
-                node.y = node.r;
-                node.theta = -node.theta;
-                node.scaleV -= 0.9;
-            } else if (node.y > height - node.r) {
-                node.y = height - node.r;
-                node.theta = -node.theta;
-                node.scaleV -= 0.9;
-            }
-            continue;
+        // Nodes bounce off the edges instead of teleporting, so none of them
+        // ever fades out in the middle of the field
+        if (node.x < node.r) {
+            node.x = node.r;
+            node.theta = Math.PI - node.theta;
+            node.scaleV -= 0.9;
+        } else if (node.x > width - node.r) {
+            node.x = width - node.r;
+            node.theta = Math.PI - node.theta;
+            node.scaleV -= 0.9;
         }
-
-        const outside =
-            node.x < -node.r || node.x > width + node.r || node.y < -node.r || node.y > height + node.r;
-        if (!node.fading && (outside || time >= node.teleportAt)) node.fading = true;
-        if (node.fading) {
-            node.fade -= dt * FIELD.fadeSpeed;
-            if (node.fade <= 0) {
-                node.fade = 0;
-                node.fading = false;
-                moveToOppositeSide(node, i, state);
-            }
-        } else if (node.fade < 1) {
-            node.fade = Math.min(1, node.fade + dt * FIELD.fadeSpeed);
+        if (node.y < node.r) {
+            node.y = node.r;
+            node.theta = -node.theta;
+            node.scaleV -= 0.9;
+        } else if (node.y > height - node.r) {
+            node.y = height - node.r;
+            node.theta = -node.theta;
+            node.scaleV -= 0.9;
         }
     }
 
@@ -303,7 +267,6 @@ export function stepField(state: FieldState, dt: number, pointer: PointerState):
             const alpha =
                 Math.pow(bond, 0.8) *
                 (0.42 + 0.58 * near) *
-                Math.min(a.fade, b.fade) *
                 FIELD.linkAlpha *
                 (1 + 0.8 * heat);
             const threadWidth =

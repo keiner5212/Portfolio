@@ -1,10 +1,5 @@
 import type { Palette } from "./palette";
 
-export type NodeKind = 0 | 1;
-
-export const BOUNCE: NodeKind = 0;
-export const TELEPORT: NodeKind = 1;
-
 export const HEAT_BASE = 0;
 export const HEAT_STRESS = 1;
 
@@ -22,13 +17,8 @@ export class FieldNode {
     alpha = 0.6;
     scale = 1;
     scaleV = 0;
-    // 1 = fully present; teleports fade out and back in instead of popping
-    fade = 1;
-    fading = false;
     hover = 0;
     stress = 0;
-    kind: NodeKind = BOUNCE;
-    teleportAt = 0;
     trailX: Float32Array;
     trailY: Float32Array;
     trailHead = 0;

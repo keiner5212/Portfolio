@@ -264,6 +264,17 @@ export function createHeroField(host: HTMLElement): HeroField {
     );
     intersectionObserver.observe(host);
 
+    // next-themes applies the theme class in its own effect, which runs after
+    // this component's, so the palette is read again when the class changes
+    const classObserver = new MutationObserver(() => {
+        frame.palette = readPalette();
+        if (renderer) renderer.setPalette(frame.palette);
+    });
+    classObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["class"],
+    });
+
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true, capture: true });
@@ -288,6 +299,7 @@ export function createHeroField(host: HTMLElement): HeroField {
             if (scrollRaf) cancelAnimationFrame(scrollRaf);
             resizeObserver.disconnect();
             intersectionObserver.disconnect();
+            classObserver.disconnect();
             window.removeEventListener("pointermove", onPointerMove);
             window.removeEventListener("pointerdown", onPointerDown);
             window.removeEventListener("scroll", onScroll, true);
