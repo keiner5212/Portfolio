@@ -18,7 +18,7 @@ const Projects = ({ t }: { t: ProjectsTranslation }) => {
 	const [visibleProjects, setVisibleProjects] = useState(INITIAL_VISIBLE);
 	const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 	const [isModalOpen, setIsModalOpen] = useState(false);
-	const [selectedImage, setSelectedImage] = useState<string | null>(null);
+	const [selectedImage, setSelectedImage] = useState<number | null>(null);
 	const sectionRef = useRef<HTMLElement>(null);
 	const isInView = useInView(sectionRef, { once: true, margin: "-80px" });
 	const reduced = useReducedMotion();
@@ -41,7 +41,7 @@ const Projects = ({ t }: { t: ProjectsTranslation }) => {
 			<section
 				ref={sectionRef}
 				id="projects"
-				className="relative bg-surface-1 py-10 md:py-14 lg:py-16 overflow-hidden"
+				className="relative bg-surface-1 py-14 md:py-20 overflow-hidden"
 			>
 				<motion.div
 					initial="hidden"
@@ -56,7 +56,7 @@ const Projects = ({ t }: { t: ProjectsTranslation }) => {
 						initial="hidden"
 						animate={isInView ? "visible" : "hidden"}
 						variants={staggerContainer(0.06)}
-						className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+						className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10 lg:grid-cols-3 lg:gap-14"
 					>
 						{t.data.slice(0, visibleProjects).map((project, index) => (
 							<ProjectCard
@@ -81,7 +81,7 @@ const Projects = ({ t }: { t: ProjectsTranslation }) => {
 						)}
 					</motion.div>
 
-					<div className="mt-8 flex min-h-[44px] justify-center">
+					<div className="mt-12 flex min-h-[44px] justify-center">
 						<AnimatePresence mode="wait">
 							{showLoadMore ? (
 								<motion.div
@@ -129,12 +129,15 @@ const Projects = ({ t }: { t: ProjectsTranslation }) => {
 				onOpenChange={setIsModalOpen}
 				viewGithub={t.viewGithub}
 				viewWebsite={t.viewWebsite}
-				onImageClick={(image) => setSelectedImage(image)}
+				onImageClick={(index) => setSelectedImage(index)}
 			/>
 
 			<ImageViewerDialog
-				src={selectedImage}
+				open={selectedImage !== null}
+				images={selectedProject?.images ?? []}
+				index={selectedImage ?? 0}
 				alt={selectedProject ? `${selectedProject.title} preview` : undefined}
+				onIndexChange={setSelectedImage}
 				onClose={() => setSelectedImage(null)}
 			/>
 		</>

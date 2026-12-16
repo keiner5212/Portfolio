@@ -20,7 +20,7 @@ interface ProjectModalProps {
 	onOpenChange: (open: boolean) => void;
 	viewGithub: string;
 	viewWebsite: string;
-	onImageClick: (image: string) => void;
+	onImageClick: (index: number) => void;
 }
 
 export function ProjectModal({
@@ -35,7 +35,7 @@ export function ProjectModal({
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="max-w-[95vw] sm:max-w-[85vw] md:max-w-[700px] max-h-[90vh] overflow-y-auto p-4 sm:p-6 rounded-2xl">
+			<DialogContent className="max-w-[95vw] sm:max-w-[85vw] md:max-w-[700px] max-h-[90vh] overflow-y-auto p-6 sm:p-8 rounded-2xl">
 				<DialogHeader className="pr-6 sm:pr-0">
 					<DialogTitle className="text-lg sm:text-xl md:text-2xl pr-2 font-semibold text-balance">
 						{project?.title}
@@ -46,7 +46,7 @@ export function ProjectModal({
 				</DialogHeader>
 
 				{project?.images && project.images.length > 0 && (
-					<div className="mt-3 sm:mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
+						<div className="mt-4 sm:mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
 						{project.images.map((image, i) => {
 							const isFailed = failed[image];
 							return (
@@ -54,8 +54,8 @@ export function ProjectModal({
 									key={`modal-image-${i}`}
 									type="button"
 									aria-label={`View ${project.title} image ${i + 1} fullscreen`}
-									className="relative aspect-square overflow-hidden rounded-lg border border-border/60 cursor-pointer transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-									onClick={() => onImageClick(image)}
+									className="relative aspect-square overflow-hidden rounded-xl relief-inset cursor-pointer transition-opacity hover:opacity-80 after:pointer-events-none after:absolute after:inset-0 after:content-[''] after:rounded-xl after:shadow-relief-inset focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+									onClick={() => onImageClick(i)}
 								>
 									{isFailed ? (
 										<div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-muted text-muted-foreground">
@@ -78,7 +78,7 @@ export function ProjectModal({
 					</div>
 				)}
 
-				<div className="flex flex-col sm:flex-row gap-2 mt-3 sm:mt-4">
+				<div className="flex flex-col sm:flex-row gap-3 mt-4 sm:mt-5">
 					{project?.github[0] && (
 						project.github[0].includes("priv") ? (
 							<Button
