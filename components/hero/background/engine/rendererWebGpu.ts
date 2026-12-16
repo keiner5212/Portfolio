@@ -80,32 +80,6 @@ struct VOut {
 }
 `;
 
-const SHADOW_WGSL = `${SHARED_WGSL}
-struct VIn {
-	@location(0) pos: vec2f,
-	@location(1) uv: vec2f,
-	@location(2) col: vec4f
-}
-struct VOut {
-	@builtin(position) pos: vec4f,
-	@location(0) uv: vec2f,
-	@location(1) col: vec4f
-}
-@vertex fn vs(i: VIn) -> VOut {
-	var o: VOut;
-	o.pos = toNdc(i.pos);
-	o.uv = i.uv;
-	o.col = i.col;
-	return o;
-}
-@fragment fn fs(i: VOut) -> @location(0) vec4f {
-	let d = length(i.uv);
-	if (d > 1.0) { discard; }
-	let a = 1.0 - smoothstep(0.25, 1.0, d);
-	return vec4f(i.col.rgb * a, i.col.a * a);
-}
-`;
-
 const TRAIL_WGSL = `${SHARED_WGSL}
 struct VIn {
 	@location(0) pos: vec2f,
@@ -212,18 +186,15 @@ export class WebGpuRenderer implements FieldRenderer {
     private device: GPUDevice;
     private context: GPUCanvasContext;
     private spritePipeline: GPURenderPipeline;
-    private shadowPipeline: GPURenderPipeline;
     private trailPipeline: GPURenderPipeline;
     private linkPipeline: GPURenderPipeline;
     private bindGroup: GPUBindGroup;
     private uniformBuf: GPUBuffer;
     private uniformData = new Float32Array([1, 1, 1, 0]);
     private spriteBuf: GPUBuffer;
-    private shadowBuf: GPUBuffer;
     private trailBuf: GPUBuffer;
     private linkBuf: GPUBuffer;
     private spriteData: Float32Array;
-    private shadowData: Float32Array;
     private trailData: Float32Array;
     private linkData: Float32Array;
     private destroyed = false;
@@ -293,7 +264,6 @@ export class WebGpuRenderer implements FieldRenderer {
         const target: GPUColorTargetState = { format, blend };
 
         const spriteModule = device.createShaderModule({ code: SPRITE_WGSL });
-        const shadowModule = device.createShaderModule({ code: SHADOW_WGSL });
         const trailModule = device.createShaderModule({ code: TRAIL_WGSL });
         const linkModule = device.createShaderModule({ code: LINK_WGSL });
 
@@ -305,17 +275,6 @@ export class WebGpuRenderer implements FieldRenderer {
                 buffers: SPRITE_VERTEX_BUFFERS,
             },
             fragment: { module: spriteModule, entryPoint: "fs", targets: [target] },
-            primitive: { topology: "triangle-list" },
-        });
-
-        this.shadowPipeline = device.createRenderPipeline({
-            layout,
-            vertex: {
-                module: shadowModule,
-                entryPoint: "vs",
-                buffers: SPRITE_VERTEX_BUFFERS,
-            },
-            fragment: { module: shadowModule, entryPoint: "fs", targets: [target] },
             primitive: { topology: "triangle-list" },
         });
 
@@ -354,16 +313,11 @@ export class WebGpuRenderer implements FieldRenderer {
         const linkQuads = FIELD.maxLinks;
 
         this.spriteData = new Float32Array(spriteQuads * VERTS_PER_QUAD * FLOATS_PER_SPRITE);
-        this.shadowData = new Float32Array(capacities.nodes * VERTS_PER_QUAD * FLOATS_PER_SPRITE);
         this.trailData = new Float32Array(trailQuads * VERTS_PER_QUAD * FLOATS_PER_TRAIL_VERT);
         this.linkData = new Float32Array(linkQuads * VERTS_PER_QUAD * FLOATS_PER_LINK_VERT);
 
         this.spriteBuf = device.createBuffer({
             size: this.spriteData.byteLength,
-            usage: GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST,
-        });
-        this.shadowBuf = device.createBuffer({
-            size: this.shadowData.byteLength,
             usage: GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST,
         });
         this.trailBuf = device.createBuffer({
@@ -395,26 +349,6 @@ export class WebGpuRenderer implements FieldRenderer {
 
         let spriteOffset = 0;
         let spriteCount = 0;
-
-        let shadowOffset = 0;
-        let shadowCount = 0;
-        const shadowData = this.shadowData;
-        for (let i = 0; i < nodes.length; i++) {
-            const node = nodes[i];
-            if (node.fade <= 0.02) continue;
-            shadowOffset = putSprite(
-                shadowData,
-                shadowOffset,
-                node.x + FIELD.shadowOffset,
-                node.y + FIELD.shadowOffset,
-                node.r * node.scale * FIELD.shadowScale,
-                palette.shadow.r,
-                palette.shadow.g,
-                palette.shadow.b,
-                FIELD.shadowAlpha * node.fade,
-            );
-            shadowCount++;
-        }
 
         for (let i = 0; i < nodes.length; i++) {
             const node = nodes[i];
@@ -508,7 +442,6 @@ export class WebGpuRenderer implements FieldRenderer {
 
         const queue = this.device.queue;
         if (spriteOffset > 0) queue.writeBuffer(this.spriteBuf, 0, spriteData, 0, spriteOffset);
-        if (shadowOffset > 0) queue.writeBuffer(this.shadowBuf, 0, shadowData, 0, shadowOffset);
         if (trailOffset > 0) queue.writeBuffer(this.trailBuf, 0, this.trailData, 0, trailOffset);
         if (linkOffset > 0) queue.writeBuffer(this.linkBuf, 0, linkData, 0, linkOffset);
 
@@ -522,11 +455,6 @@ export class WebGpuRenderer implements FieldRenderer {
         const pass = encoder.beginRenderPass({ colorAttachments: [colorAttachment] });
 
         pass.setBindGroup(0, this.bindGroup);
-        if (shadowCount > 0) {
-            pass.setPipeline(this.shadowPipeline);
-            pass.setVertexBuffer(0, this.shadowBuf);
-            pass.draw(shadowCount * VERTS_PER_QUAD);
-        }
         if (linkCount > 0) {
             pass.setPipeline(this.linkPipeline);
             pass.setVertexBuffer(0, this.linkBuf);
@@ -594,7 +522,6 @@ export class WebGpuRenderer implements FieldRenderer {
         if (this.destroyed) return;
         this.destroyed = true;
         this.spriteBuf.destroy();
-        this.shadowBuf.destroy();
         this.trailBuf.destroy();
         this.linkBuf.destroy();
         this.uniformBuf.destroy();

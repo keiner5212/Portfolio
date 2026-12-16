@@ -1,38 +1,16 @@
 import { FIELD } from "./constants";
 import { HEAT_STRESS } from "./model";
 import type { FieldNode, FieldRenderer, Frame } from "./model";
-import type { Palette, RGB } from "./palette";
+import type { Palette } from "./palette";
 import { rgbString } from "./palette";
 
 const TAU = Math.PI * 2;
 const TRAIL_CHUNKS = 3;
-const SHADOW_PX = 64;
-
-function makeShadowBlob(color: RGB): HTMLCanvasElement {
-    const canvas = document.createElement("canvas");
-    canvas.width = SHADOW_PX;
-    canvas.height = SHADOW_PX;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return canvas;
-    const half = SHADOW_PX / 2;
-    const gradient = ctx.createRadialGradient(half, half, 0, half, half, half);
-    const r = Math.round(color.r * 255);
-    const g = Math.round(color.g * 255);
-    const b = Math.round(color.b * 255);
-    gradient.addColorStop(0, `rgba(${r}, ${g}, ${b}, 1)`);
-    gradient.addColorStop(0.35, `rgba(${r}, ${g}, ${b}, 0.9)`);
-    gradient.addColorStop(0.7, `rgba(${r}, ${g}, ${b}, 0.25)`);
-    gradient.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, SHADOW_PX, SHADOW_PX);
-    return canvas;
-}
 
 export class Canvas2DRenderer implements FieldRenderer {
     private ctx: CanvasRenderingContext2D;
     private ink = "rgb(20, 20, 20)";
     private heat = "rgb(230, 60, 40)";
-    private shadowBlob: HTMLCanvasElement | null = null;
 
     constructor(ctx: CanvasRenderingContext2D) {
         this.ctx = ctx;
@@ -46,7 +24,6 @@ export class Canvas2DRenderer implements FieldRenderer {
     setPalette(palette: Palette): void {
         this.ink = rgbString(palette.ink);
         this.heat = rgbString(palette.heat);
-        this.shadowBlob = makeShadowBlob(palette.shadow);
     }
 
     resize(_width: number, _height: number, dpr: number): void {
@@ -59,25 +36,6 @@ export class Canvas2DRenderer implements FieldRenderer {
 
         ctx.globalCompositeOperation = "source-over";
         ctx.clearRect(0, 0, state.width, state.height);
-
-        // shadows first: they sit on the crystal floor, under everything else
-        const blob = this.shadowBlob;
-        if (blob) {
-            ctx.globalAlpha = FIELD.shadowAlpha;
-            for (let i = 0; i < nodes.length; i++) {
-                const node = nodes[i];
-                if (node.fade <= 0.02) continue;
-                const half = node.r * node.scale * FIELD.shadowScale;
-                ctx.globalAlpha = FIELD.shadowAlpha * node.fade;
-                ctx.drawImage(
-                    blob,
-                    node.x + FIELD.shadowOffset - half,
-                    node.y + FIELD.shadowOffset - half,
-                    half * 2,
-                    half * 2,
-                );
-            }
-        }
 
         ctx.lineCap = "round";
         for (let i = 0; i < links.count; i++) {
@@ -197,7 +155,5 @@ export class Canvas2DRenderer implements FieldRenderer {
         if (heat > 0.02) this.drawDisc(1, node.x, node.y, radius * 1.05, alpha * heat);
     }
 
-    destroy(): void {
-        this.shadowBlob = null;
-    }
+    destroy(): void {}
 }

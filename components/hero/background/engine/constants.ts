@@ -17,10 +17,6 @@ export const FIELD = {
     radiusPower: 1.5,
     // sprite quad half-size over node radius; the disc is solid out to 78% of it
     spriteScale: 1.28,
-    // the field floats at mid-depth, so every node drops a shadow on the crystal floor
-    shadowOffset: 7,
-    shadowScale: 1.6,
-    shadowAlpha: 0.2,
     speedMin: 9,
     speedMax: 26,
     twinkleRateMin: 0.45,

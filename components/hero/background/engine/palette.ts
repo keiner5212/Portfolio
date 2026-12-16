@@ -7,17 +7,14 @@ export interface RGB {
 // The field has no brand hue: its ink is each theme's foreground, so the threads
 // read as dark ink on the aged paper and as light ink on the night surface.
 // Heat is the only accent, mixed in by hover, click shockwaves and thread snaps.
-// Shadow is the neumorphic dark shadow, cast by each node onto the crystal floor.
 export interface Palette {
     ink: RGB;
     heat: RGB;
-    shadow: RGB;
 }
 
 const FALLBACK: Palette = {
     ink: { r: 0.2, g: 0.18, b: 0.16 },
     heat: { r: 0.85, g: 0.25, b: 0.17 },
-    shadow: { r: 0.45, g: 0.42, b: 0.38 },
 };
 
 const RGB_COLOR = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i;
@@ -48,7 +45,6 @@ export function readPalette(): Palette {
     return {
         ink,
         heat: resolveColor("hsl(var(--field-heat))") ?? FALLBACK.heat,
-        shadow: resolveColor("var(--relief-dark)") ?? FALLBACK.shadow,
     };
 }
 
