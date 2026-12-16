@@ -48,7 +48,7 @@ export function TechChips({ technologies, projectIndex }: TechChipsProps) {
 	};
 
 	return (
-		<div className="relative flex items-center mb-3 min-h-[52px]">
+		<div className="relative flex items-center mb-2 min-h-[60px]">
 			{arrows.left && (
 				<motion.button
 					type="button"
@@ -56,7 +56,7 @@ export function TechChips({ technologies, projectIndex }: TechChipsProps) {
 					onClick={() => scroll("left")}
 					whileHover={{ scale: 1.1 }}
 					whileTap={{ scale: 0.9 }}
-					className="absolute left-0 z-10 inline-flex size-7 items-center justify-center rounded-full relief-raised text-muted-foreground"
+					className="absolute left-0 z-10 inline-flex size-8 items-center justify-center rounded-full relief-flat text-muted-foreground"
 				>
 					<ChevronLeft className="size-4" />
 				</motion.button>
@@ -64,7 +64,7 @@ export function TechChips({ technologies, projectIndex }: TechChipsProps) {
 			<div
 				ref={scrollRef}
 				id={`technologies${projectIndex}`}
-				className="flex overflow-x-auto scrollbar-none space-x-2.5 px-1.5 py-3 w-full"
+				className="flex overflow-x-auto scrollbar-none space-x-3 px-1.5 py-4 w-full"
 				style={{ scrollbarWidth: "none" }}
 			>
 				{technologies.map((tech, i) => (
@@ -89,7 +89,7 @@ export function TechChips({ technologies, projectIndex }: TechChipsProps) {
 					onClick={() => scroll("right")}
 					whileHover={{ scale: 1.1 }}
 					whileTap={{ scale: 0.9 }}
-					className="absolute right-0 z-10 inline-flex size-7 items-center justify-center rounded-full relief-raised text-muted-foreground"
+					className="absolute right-0 z-10 inline-flex size-8 items-center justify-center rounded-full relief-flat text-muted-foreground"
 				>
 					<ChevronRight className="size-4" />
 				</motion.button>

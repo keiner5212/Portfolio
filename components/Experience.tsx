@@ -10,7 +10,7 @@ import {
 import { Briefcase, Calendar, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { DUR, EASE, fadeLeft, fadeRight, fadeUp, inViewTrigger, sectionReveal } from "@/lib/motion";
+import { DUR, EASE, fadeLeft, fadeRight, inViewTrigger, sectionReveal } from "@/lib/motion";
 import type { ExperienceEntry } from "@/lib/i18n";
 
 interface ExperienceTranslation {
@@ -157,7 +157,7 @@ const Experience = ({ t }: { t: ExperienceTranslation }) => {
 												isEven ? "right-0" : "left-0"
 											}`}
 										/>
-										<Card className="relative overflow-hidden p-0">
+										<Card className="relative p-0">
 											<CardHeader className="p-7 md:p-8 pb-4">
 												<CardTitle className="text-lg md:text-xl flex items-center gap-2 font-semibold">
 													<span className="inline-flex size-8 items-center justify-center rounded-full relief-flat text-foreground">

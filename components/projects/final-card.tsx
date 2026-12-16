@@ -16,7 +16,7 @@ interface FinalCardProps {
 export function FinalCard({ title, description, buttonText, href }: FinalCardProps) {
 	return (
 		<motion.div variants={fadeUp} className="h-full">
-			<Card className="relative flex h-full flex-col overflow-hidden p-0">
+			<Card className="relative flex h-full flex-col p-0">
 				<CardHeader className="relative z-10 p-7 md:p-8 pb-4">
 					<CardTitle className="text-lg md:text-xl font-semibold text-balance">
 						{title}

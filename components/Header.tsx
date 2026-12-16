@@ -101,7 +101,7 @@ const Header = ({ lang, t }: HeaderProps) => {
 						<button
 							type="button"
 							onClick={toggleMenu}
-							className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full relief-flat transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+							className="md:hidden inline-flex size-11 items-center justify-center rounded-full relief-flat transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 							aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
 							aria-expanded={isMenuOpen}
 							aria-controls="mobile-menu"

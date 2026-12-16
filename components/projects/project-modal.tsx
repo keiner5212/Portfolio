@@ -54,7 +54,7 @@ export function ProjectModal({
 									key={`modal-image-${i}`}
 									type="button"
 									aria-label={`View ${project.title} image ${i + 1} fullscreen`}
-									className="relative aspect-square overflow-hidden rounded-xl relief-inset cursor-pointer transition-opacity hover:opacity-80 after:pointer-events-none after:absolute after:inset-0 after:content-[''] after:rounded-xl after:shadow-relief-inset focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+									className="relative aspect-square overflow-hidden rounded-lg relief-inset cursor-pointer transition-opacity hover:opacity-80 after:pointer-events-none after:absolute after:inset-0 after:content-[''] after:rounded-lg after:shadow-relief-inset focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 									onClick={() => onImageClick(i)}
 								>
 									{isFailed ? (
