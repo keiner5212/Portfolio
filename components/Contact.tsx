@@ -5,7 +5,6 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { Orb } from "@/components/ui/orb";
 import SocialLinks from "@/components/SocialLinks";
 import { Phrases } from "@/components/Phrases";
 import { DUR, EASE, fadeLeft, fadeRight, sectionReveal } from "@/lib/motion";
@@ -39,20 +38,6 @@ const Contact = ({
             id="contact"
             className="relative bg-background py-10 md:py-14 lg:py-16 overflow-hidden"
         >
-            <Orb
-                tone="primary"
-                className="w-[400px] h-[400px] -top-32 -left-32 animate-float-slow"
-            />
-            <Orb
-                tone="cyan"
-                className="w-[350px] h-[350px] -bottom-32 -right-20 animate-float-slower"
-            />
-
-            <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 opacity-30 bg-dot-grid [mask-image:radial-gradient(60%_60%_at_50%_0%,black,transparent_70%)]"
-            />
-
             <motion.div
                 initial="hidden"
                 whileInView="visible"
@@ -72,12 +57,8 @@ const Contact = ({
                             duration: reduced ? 0 : DUR.slow,
                             ease: EASE.outExpo,
                         }}
-                        className="relative rounded-2xl border border-border/60 bg-card/60 backdrop-blur-xl p-6 md:p-8 space-y-6 hover:border-primary/40 transition-colors duration-300"
+                        className="relative rounded-2xl relief-inset p-6 md:p-8 space-y-6"
                     >
-                        <span
-                            aria-hidden
-                            className="pointer-events-none absolute inset-x-0 top-0 h-px rounded-t-2xl bg-gradient-to-r from-transparent via-primary/60 to-transparent"
-                        />
                         <div className="space-y-2">
                             <h3 className="text-lg md:text-xl font-heading font-semibold">
                                 {t.emailTitle}
@@ -90,7 +71,7 @@ const Contact = ({
                         <Button
                             asChild
                             size="lg"
-                            className="w-full h-11 rounded-lg bg-primary text-primary-foreground font-medium shadow-glow-primary hover:shadow-[0_0_0_1px_hsl(var(--primary)/0.4),0_15px_50px_-10px_hsl(var(--primary)/0.6)] transition-all duration-300 active:scale-[0.98]"
+                            className="w-full h-11"
                         >
                             <a href={`mailto:${links.email}`}>
                                 <Mail className="mr-2 size-4" />

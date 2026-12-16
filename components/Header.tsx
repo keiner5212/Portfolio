@@ -54,10 +54,8 @@ const Header = ({ lang, t }: HeaderProps) => {
 			animate={{ y: 0, opacity: 1 }}
 			transition={{ duration: DUR.slow, ease: EASE.outExpo }}
 			className={cn(
-				"sticky top-0 z-50 w-full transition-[backdrop-filter,background-color,box-shadow] duration-300",
-				scrolled
-					? "bg-background/70 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60 shadow-[0_4px_20px_-12px_rgba(0,0,0,0.15)]"
-					: "bg-background/40 backdrop-blur-md",
+				"sticky top-0 z-50 w-full transition-colors duration-300",
+				scrolled ? "bg-background" : "bg-background",
 			)}
 		>
 			<div className="absolute inset-x-0 bottom-0 h-px section-divider" aria-hidden />
@@ -67,7 +65,7 @@ const Header = ({ lang, t }: HeaderProps) => {
 						href={`/${lang}`}
 						className="mr-6 flex items-center space-x-2 font-heading font-bold tracking-tight"
 					>
-						<span className="inline-block rounded-md bg-primary/10 px-2 py-0.5 text-sm text-primary">
+						<span className="inline-block rounded-full relief-flat px-2.5 py-0.5 text-sm text-foreground">
 							K
 						</span>
 						<span className="hidden sm:inline-block text-foreground">
@@ -79,7 +77,7 @@ const Header = ({ lang, t }: HeaderProps) => {
 							<Link
 								key={link.href}
 								href={link.href}
-								className="group relative rounded-md px-3 py-1.5 text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+								className="group relative rounded-full px-3 py-1.5 text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 							>
 								{link.label}
 								<span className="absolute -bottom-0.5 left-3 right-3 h-[2px] origin-left scale-x-0 rounded-full bg-foreground transition-transform duration-300 group-hover:scale-x-100" />
@@ -93,7 +91,7 @@ const Header = ({ lang, t }: HeaderProps) => {
 						href={`/${lang}`}
 						className="md:hidden flex items-center space-x-2 font-heading font-bold"
 					>
-						<span className="inline-block rounded-md bg-primary/10 px-2 py-0.5 text-sm text-primary">
+						<span className="inline-block rounded-full relief-flat px-2.5 py-0.5 text-sm text-foreground">
 							K
 						</span>
 					</Link>
@@ -103,7 +101,7 @@ const Header = ({ lang, t }: HeaderProps) => {
 						<button
 							type="button"
 							onClick={toggleMenu}
-							className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-background/60 backdrop-blur transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+							className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full relief-flat transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 							aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
 							aria-expanded={isMenuOpen}
 							aria-controls="mobile-menu"
@@ -122,7 +120,7 @@ const Header = ({ lang, t }: HeaderProps) => {
 						animate={{ height: "auto", opacity: 1 }}
 						exit={{ height: 0, opacity: 0 }}
 						transition={{ duration: 0.3, ease: EASE.out }}
-						className="md:hidden overflow-hidden border-t border-border/40 bg-background/90 backdrop-blur-xl"
+						className="md:hidden overflow-hidden bg-background"
 					>
 						<motion.ul
 							initial="hidden"

@@ -10,10 +10,10 @@ interface QuoteProps {
 
 export function QuoteCard({ text, author }: QuoteProps) {
 	return (
-		<div className="relative glass-card rounded-2xl p-6 md:p-8 h-full min-h-[280px] flex flex-col justify-center">
+		<div className="relative rounded-2xl relief-raised p-6 md:p-8 h-full min-h-[280px] flex flex-col justify-center">
 			<QuoteIcon
 				aria-hidden
-				className="absolute -top-4 -left-4 size-14 text-primary/15 transition-colors"
+				className="absolute -top-4 -left-4 size-14 text-foreground/10 transition-colors"
 				strokeWidth={1}
 			/>
 			<blockquote className="pl-2">

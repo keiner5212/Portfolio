@@ -37,7 +37,7 @@ export const ImageViewerDialog = ({
 							animate={{ opacity: 1, scale: 1 }}
 							exit={{ opacity: 0, scale: 0.8 }}
 							transition={{ duration: 0.2 }}
-							className="absolute right-4 top-4 z-30 inline-flex size-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+							className="absolute right-4 top-4 z-30 inline-flex size-10 items-center justify-center rounded-full relief-raised text-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 						>
 							<X className="size-5" />
 						</motion.button>

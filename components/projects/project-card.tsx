@@ -46,24 +46,14 @@ export function ProjectCard({
 			}}
 			className="group h-full"
 		>
-			<Card className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/60 bg-card/60 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-glow-primary">
-				<span
-					aria-hidden
-					className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent"
-				/>
-
+			<Card className="relative flex h-full flex-col overflow-hidden">
 				<div className="absolute top-2 right-2 sm:top-3 sm:right-3 z-20">
 					<Tooltip>
 						<TooltipTrigger asChild>
 							<button
 								type="button"
 								className={cn(
-									"rounded-full px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-xs font-medium uppercase tracking-wider shadow-md backdrop-blur transition-colors cursor-help",
-									role === "lead"
-										? "bg-violet/15 text-violet border border-violet/20 hover:bg-violet/25"
-										: role === "developer"
-											? "bg-amber/15 text-amber border border-amber/20 hover:bg-amber/25"
-											: "bg-cyan/15 text-cyan border border-cyan/20 hover:bg-cyan/25",
+									"rounded-full px-2.5 py-1 text-[10px] sm:text-xs font-medium uppercase tracking-wider relief-flat text-muted-foreground cursor-help",
 								)}
 							>
 								{roles[role]}
@@ -88,7 +78,7 @@ export function ProjectCard({
 						<p className="line-clamp-2 sm:line-clamp-1 text-xs sm:text-sm text-muted-foreground text-pretty">
 							{project.description}
 						</p>
-						<span className="mt-1 inline-block text-sm font-medium text-primary group-hover:underline">
+						<span className="mt-1 inline-block text-sm font-medium text-foreground group-hover:underline">
 							{viewMore} →
 						</span>
 					</button>
@@ -99,7 +89,7 @@ export function ProjectCard({
 						technologies={project.technologies}
 						projectIndex={index}
 					/>
-					<div className="overflow-hidden rounded-xl border border-border/40">
+					<div className="overflow-hidden rounded-2xl relief-inset">
 						<ProjectGallery images={project.images} title={project.title} />
 					</div>
 				</CardContent>

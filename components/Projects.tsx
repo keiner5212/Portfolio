@@ -5,7 +5,6 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-mot
 import { Button } from "@/components/ui/button";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { Orb } from "@/components/ui/orb";
 import { ImageViewerDialog } from "@/components/ui/image-viewer";
 import { ProjectCard } from "./projects/project-card";
 import { ProjectModal } from "./projects/project-modal";
@@ -44,20 +43,6 @@ const Projects = ({ t }: { t: ProjectsTranslation }) => {
 				id="projects"
 				className="relative bg-surface-1 py-10 md:py-14 lg:py-16 overflow-hidden"
 			>
-				<Orb
-					tone="violet"
-					className="w-[450px] h-[450px] -top-40 -left-32 animate-float-slow"
-				/>
-				<Orb
-					tone="cyan"
-					className="w-[400px] h-[400px] -bottom-32 -right-20 animate-float-slower"
-				/>
-
-				<div
-					aria-hidden
-					className="pointer-events-none absolute inset-0 opacity-30 bg-dot-grid [mask-image:radial-gradient(60%_60%_at_50%_50%,black_30%,transparent_80%)]"
-				/>
-
 				<motion.div
 					initial="hidden"
 					whileInView="visible"
@@ -110,7 +95,6 @@ const Projects = ({ t }: { t: ProjectsTranslation }) => {
 										onClick={loadMore}
 										size="lg"
 										variant="outline"
-										className="rounded-lg border-border bg-background/60 backdrop-blur hover:border-primary/60 hover:bg-primary/5"
 									>
 										{t.viewMore}
 										<ArrowDown className="ml-2 size-4" />
@@ -128,7 +112,6 @@ const Projects = ({ t }: { t: ProjectsTranslation }) => {
 										onClick={showLess}
 										size="lg"
 										variant="outline"
-										className="rounded-lg border-border bg-background/60 backdrop-blur hover:border-primary/60 hover:bg-primary/5"
 									>
 										{t.viewLess}
 										<ArrowUp className="ml-2 size-4" />

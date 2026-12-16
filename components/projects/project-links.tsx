@@ -44,7 +44,7 @@ export function ProjectLinks({
 							<Button
 								variant="outline"
 								size="sm"
-								className="w-full min-h-[44px] text-xs sm:text-sm rounded-lg hover:border-primary/50 hover:text-primary transition-colors"
+								className="w-full min-h-[44px] text-xs sm:text-sm"
 							>
 								<GithubIcon className="mr-1.5 sm:mr-2 size-4" />
 								{viewGithub}
@@ -82,7 +82,7 @@ export function ProjectLinks({
 							variant="outline"
 							size="sm"
 							disabled
-							className="w-full min-h-[44px] text-xs sm:text-sm rounded-lg"
+							className="w-full min-h-[44px] text-xs sm:text-sm"
 						>
 							<GithubIcon className="mr-1.5 sm:mr-2 size-4" />
 							(Private)
@@ -92,7 +92,7 @@ export function ProjectLinks({
 							variant="outline"
 							size="sm"
 							asChild
-							className="w-full min-h-[44px] text-xs sm:text-sm rounded-lg hover:border-primary/50 hover:text-primary transition-colors"
+							className="w-full min-h-[44px] text-xs sm:text-sm"
 						>
 							<a
 								href={github[0]}
@@ -118,7 +118,7 @@ export function ProjectLinks({
 						variant="outline"
 						size="sm"
 						asChild
-						className="w-full min-h-[44px] text-xs sm:text-sm rounded-lg hover:border-primary/50 hover:text-primary transition-colors"
+						className="w-full min-h-[44px] text-xs sm:text-sm"
 					>
 						<a
 							href={website}

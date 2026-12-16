@@ -10,7 +10,6 @@ import {
 import { Briefcase, Calendar, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { Orb } from "@/components/ui/orb";
 import { DUR, EASE, fadeLeft, fadeRight, fadeUp, inViewTrigger, sectionReveal } from "@/lib/motion";
 import type { ExperienceEntry } from "@/lib/i18n";
 
@@ -85,11 +84,6 @@ const Experience = ({ t }: { t: ExperienceTranslation }) => {
 			id="experience"
 			className="relative bg-background py-10 md:py-14 lg:py-16 overflow-hidden"
 		>
-			<Orb
-				tone="cyan"
-				className="w-[400px] h-[400px] -top-32 right-0 animate-float-slow"
-			/>
-
 			<motion.div
 				initial="hidden"
 				whileInView="visible"
@@ -102,7 +96,7 @@ const Experience = ({ t }: { t: ExperienceTranslation }) => {
 				<div className="relative">
 					{/* Timeline line */}
 					<motion.div
-						className="absolute left-4 lg:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-primary/40 to-transparent"
+						className="absolute left-4 lg:left-1/2 top-0 bottom-0 w-0.5 bg-border"
 						initial={{ scaleY: 0 }}
 						whileInView={{ scaleY: 1 }}
 						viewport={inViewTrigger}
@@ -135,7 +129,7 @@ const Experience = ({ t }: { t: ExperienceTranslation }) => {
 								>
 									{/* Timeline dot */}
 									<motion.div
-										className={`absolute left-4 z-10 size-4 rounded-full bg-primary border-4 border-background ${
+										className={`absolute left-4 z-10 size-4 rounded-full relief-raised ${
 											isEven
 												? "lg:left-[calc(50%-0.875rem)]"
 												: "lg:left-[calc(50%-0.875rem)]"
@@ -149,9 +143,7 @@ const Experience = ({ t }: { t: ExperienceTranslation }) => {
 										}}
 										whileHover={{ scale: 1.5 }}
 										aria-hidden
-									>
-										<span className="absolute inset-0 rounded-full bg-primary animate-glow-pulse" />
-									</motion.div>
+									/>
 
 									<div
 										className={`w-full lg:w-[calc(50%-2.5rem)] ml-12 lg:ml-0 ${
@@ -161,22 +153,14 @@ const Experience = ({ t }: { t: ExperienceTranslation }) => {
 										{/* Horizontal connector from card edge to center dot (desktop only) */}
 										<span
 											aria-hidden
-											className={`hidden lg:block absolute top-[2.25rem] w-8 h-px bg-gradient-to-r ${
-												isEven
-													? "right-0 from-primary/60 to-primary/20"
-													: "left-0 from-primary/20 to-primary/60"
+											className={`hidden lg:block absolute top-[2.25rem] w-8 h-px bg-border ${
+												isEven ? "right-0" : "left-0"
 											}`}
 										/>
-										<Card className="relative overflow-hidden rounded-2xl border border-border/60 bg-card/60 backdrop-blur-xl p-0 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-glow-primary">
-											<span
-												aria-hidden
-												className={`pointer-events-none absolute top-0 h-full w-px bg-gradient-to-b from-primary/0 via-primary/60 to-primary/0 ${
-													isEven ? "right-0" : "left-0"
-												}`}
-											/>
+										<Card className="relative overflow-hidden p-0">
 											<CardHeader className="p-6 pb-3">
 												<CardTitle className="text-lg md:text-xl flex items-center gap-2 font-semibold">
-													<span className="inline-flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+													<span className="inline-flex size-8 items-center justify-center rounded-full relief-flat text-foreground">
 														<Briefcase className="size-4" />
 													</span>
 													{exp.title}
@@ -209,7 +193,7 @@ const Experience = ({ t }: { t: ExperienceTranslation }) => {
 															</span>
 														)}
 													</div>
-													<div className="inline-flex w-fit items-center gap-2 rounded-full bg-muted px-2.5 py-1 text-xs">
+													<div className="inline-flex w-fit items-center gap-2 rounded-full relief-inset px-3 py-1 text-xs">
 														<Calendar className="size-3.5" />
 														<span>{formattedPeriod}</span>
 													</div>

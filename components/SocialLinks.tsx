@@ -13,9 +13,9 @@ import { links } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
 const buttonClass = cn(
-	"inline-flex h-10 w-10 items-center justify-center rounded-md",
-	"text-muted-foreground hover:text-foreground hover:bg-accent",
-	"transition-colors duration-200",
+	"inline-flex h-10 w-10 items-center justify-center rounded-full",
+	"text-muted-foreground hover:text-foreground",
+	"relief-flat transition-all duration-200",
 	"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
 );
 

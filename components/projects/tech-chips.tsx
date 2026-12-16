@@ -56,7 +56,7 @@ export function TechChips({ technologies, projectIndex }: TechChipsProps) {
 					onClick={() => scroll("left")}
 					whileHover={{ scale: 1.1 }}
 					whileTap={{ scale: 0.9 }}
-					className="absolute left-0 z-10 inline-flex size-7 items-center justify-center rounded-full bg-card border border-border text-muted-foreground shadow-sm"
+					className="absolute left-0 z-10 inline-flex size-7 items-center justify-center rounded-full relief-raised text-muted-foreground"
 				>
 					<ChevronLeft className="size-4" />
 				</motion.button>
@@ -74,7 +74,7 @@ export function TechChips({ technologies, projectIndex }: TechChipsProps) {
 						animate={{ opacity: 1, x: 0 }}
 						transition={{ delay: i * 0.04 }}
 						className={cn(
-							"inline-flex shrink-0 items-center rounded-full border border-border bg-background/50 px-2.5 py-1",
+							"inline-flex shrink-0 items-center rounded-full relief-flat px-3 py-1",
 							"text-[10px] sm:text-xs text-foreground whitespace-nowrap",
 						)}
 					>
@@ -89,7 +89,7 @@ export function TechChips({ technologies, projectIndex }: TechChipsProps) {
 					onClick={() => scroll("right")}
 					whileHover={{ scale: 1.1 }}
 					whileTap={{ scale: 0.9 }}
-					className="absolute right-0 z-10 inline-flex size-7 items-center justify-center rounded-full bg-card border border-border text-muted-foreground shadow-sm"
+					className="absolute right-0 z-10 inline-flex size-7 items-center justify-center rounded-full relief-raised text-muted-foreground"
 				>
 					<ChevronRight className="size-4" />
 				</motion.button>

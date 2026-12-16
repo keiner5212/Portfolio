@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/toaster";
@@ -9,6 +10,12 @@ import { SkipLink } from "@/components/ui/skip-link";
 import { NoiseOverlay } from "@/components/ui/noise-overlay";
 
 export function Providers({ children }: { children: React.ReactNode }) {
+	useEffect(() => {
+		const blockDrag = (event: DragEvent) => event.preventDefault();
+		document.addEventListener("dragstart", blockDrag);
+		return () => document.removeEventListener("dragstart", blockDrag);
+	}, []);
+
 	return (
 		<ThemeProvider
 			attribute="class"

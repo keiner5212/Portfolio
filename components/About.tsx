@@ -6,9 +6,8 @@ import { Code, Database, Globe } from "lucide-react";
 import { technologies } from "@/lib/technologies";
 import { TechBadge } from "@/components/TechBadge";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { Orb } from "@/components/ui/orb";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { DUR, EASE, fadeUp, hoverLift, inViewTrigger, sectionReveal, staggerContainer } from "@/lib/motion";
+import { DUR, EASE, fadeUp, inViewTrigger, sectionReveal, staggerContainer } from "@/lib/motion";
 
 interface AboutTranslation {
 	title: string;
@@ -29,20 +28,6 @@ const About = ({ t }: { t: AboutTranslation }) => {
 			id="about"
 			className="relative bg-surface-1 py-10 md:py-14 lg:py-16 overflow-hidden"
 		>
-			<Orb
-				tone="primary"
-				className="w-[400px] h-[400px] -top-32 -left-32 animate-float-slow"
-			/>
-			<Orb
-				tone="cyan"
-				className="w-[350px] h-[350px] -bottom-32 -right-20 animate-float-slower"
-			/>
-
-			<div
-				aria-hidden
-				className="pointer-events-none absolute inset-0 opacity-30 bg-dot-grid [mask-image:radial-gradient(50%_50%_at_50%_50%,black_30%,transparent_80%)]"
-			/>
-
 			<motion.div
 				initial="hidden"
 				whileInView="visible"
@@ -75,17 +60,12 @@ const About = ({ t }: { t: AboutTranslation }) => {
 							<motion.div
 								key={key}
 								variants={fadeUp}
-								{...hoverLift}
 								className="group"
 							>
-								<Card className="relative h-full rounded-2xl border border-border/60 bg-card/60 backdrop-blur-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-glow-primary">
-									<span
-										aria-hidden
-										className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent"
-									/>
+								<Card className="relative h-full p-6">
 									<CardHeader className="p-0 pb-4">
 										<CardTitle className="flex items-center gap-3 text-lg md:text-xl">
-											<span className="inline-flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary/15">
+											<span className="inline-flex size-11 items-center justify-center rounded-full relief-flat text-foreground">
 												<Icon className="size-5" />
 											</span>
 											{label}
