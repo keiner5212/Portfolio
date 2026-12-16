@@ -17,7 +17,7 @@ interface ProjectLinksProps {
     viewWebsite: string;
 }
 
-const LINK_CLASS = "w-full text-xs sm:text-sm sm:flex-1";
+const LINK_CLASS = "w-full min-w-0 max-w-full sm:w-auto sm:max-w-[16rem] sm:flex-1 text-xs sm:text-sm";
 
 export function ProjectLinks({
     github,
