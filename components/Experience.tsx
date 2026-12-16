@@ -96,7 +96,7 @@ const Experience = ({ t }: { t: ExperienceTranslation }) => {
 				<div className="relative">
 					{/* Timeline line */}
 					<motion.div
-						className="absolute left-4 lg:left-1/2 top-0 bottom-0 w-0.5 bg-border"
+						className="absolute left-[12px] lg:left-[calc(50%-5px)] top-0 bottom-0 w-2.5 groove"
 						initial={{ scaleY: 0 }}
 						whileInView={{ scaleY: 1 }}
 						viewport={inViewTrigger}
@@ -129,11 +129,7 @@ const Experience = ({ t }: { t: ExperienceTranslation }) => {
 								>
 									{/* Timeline dot */}
 									<motion.div
-										className={`absolute left-4 z-10 size-4 rounded-full relief-flat ${
-											isEven
-												? "lg:left-[calc(50%-0.875rem)]"
-												: "lg:left-[calc(50%-0.875rem)]"
-										}`}
+										className="absolute left-[5px] lg:left-[calc(50%-12px)] top-[1.75rem] z-10 size-6 rounded-full relief-inset"
 										initial={{ scale: 0 }}
 										whileInView={{ scale: 1 }}
 										viewport={inViewTrigger}
@@ -153,8 +149,10 @@ const Experience = ({ t }: { t: ExperienceTranslation }) => {
 										{/* Horizontal connector from card edge to center dot (desktop only) */}
 										<span
 											aria-hidden
-											className={`hidden lg:block absolute top-[2.25rem] w-8 h-px bg-border ${
-												isEven ? "right-0" : "left-0"
+											className={`absolute top-[2.125rem] h-2.5 groove groove-x ${
+												isEven
+													? "left-[-24px] w-6 lg:left-auto lg:right-[-2.5rem] lg:w-[2.5rem]"
+													: "left-[-24px] w-6 lg:left-[-2.5rem] lg:w-[2.5rem]"
 											}`}
 										/>
 										<Card className="relative p-0">
